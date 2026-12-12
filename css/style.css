@@ -197,3 +197,21 @@ label { display: flex; flex-direction: column; gap: 5px; font-size: 13px; color:
 
 .footer { text-align: center; padding: 24px; color: var(--muted); font-size: 12px; border-top: 1px solid var(--border); margin-top: 32px; }
 .footer a { color: var(--accent); text-decoration: none; }
+
+.map-layout {
+  display: grid;
+  grid-template-columns: 1.5fr 1fr;
+  gap: 16px;
+  align-items: start;
+}
+.map-box {
+  height: 430px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--surface);
+  overflow: hidden;
+}
+@media (max-width: 860px) {
+  .map-layout { grid-template-columns: 1fr; }
+  .map-box { height: 340px; }
+}

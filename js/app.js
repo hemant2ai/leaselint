@@ -459,6 +459,105 @@ function renderCities() {
   `).join("");
 }
 
+const CITY_CENTERS = {
+  "All India": [21.15, 79.09, 5],
+  Bengaluru: [12.955, 77.67, 12],
+  Mumbai: [19.12, 72.87, 12],
+  Delhi: [28.58, 77.28, 11],
+  Pune: [18.57, 73.84, 12],
+  Hyderabad: [17.45, 78.36, 12],
+  Chennai: [12.94, 80.22, 12]
+};
+
+let MAP_INSTANCE = null;
+
+function selectPinOnMap(pin) {
+  const st = DATA.stateRules.states[pin.state];
+  const bm = DATA.cityBenchmarks.cities.find((c) => c.city.toLowerCase() === pin.city.toLowerCase());
+  const pg = DATA.pgRents.cities[pin.city];
+  const stamp = calculateStampDuty(pin.state, pin.typical_2bhk_inr[0], pin.typical_2bhk_inr[0] * 4, 11);
+  const riskColor = pin.risk_level === "high" ? "var(--err)" : pin.risk_level === "moderate" ? "var(--warn)" : "var(--ok)";
+
+  const card = document.getElementById("map-detail-card");
+  card.innerHTML = `
+    <h3>${escapeHtml(pin.locality)} — ${escapeHtml(pin.city)} (${escapeHtml(pin.state)})</h3>
+    <div style="margin-bottom:8px;"><span class="sev" style="color:${riskColor}">${escapeHtml(pin.risk_level.toUpperCase())} RISK</span></div>
+    <p class="muted">${escapeHtml(pin.risk_summary)}</p>
+    <ul>
+      <li><strong>2BHK Rent Band:</strong> INR ${pin.typical_2bhk_inr[0].toLocaleString("en-IN")}–${pin.typical_2bhk_inr[1].toLocaleString("en-IN")}/mo</li>
+      ${pg ? `<li><strong>PG Double Sharing:</strong> INR ${pg.double_sharing_inr[0].toLocaleString("en-IN")}–${pg.double_sharing_inr[1].toLocaleString("en-IN")}/mo</li>` : ""}
+      ${bm ? `<li><strong>Market Deposit Norm:</strong> ${escapeHtml(bm.deposit_norm_months)} months</li>` : ""}
+      ${st ? `<li><strong>Statutory Cap:</strong> ${st.deposit_cap_residential_months ? st.deposit_cap_residential_months + "x (MTA/State)" : "No statutory cap"}</li>` : ""}
+      ${stamp ? `<li><strong>11m e-Stamp:</strong> INR ${stamp.duty}</li>` : ""}
+      <li><strong>Water:</strong> ${escapeHtml(pin.water_note)}</li>
+      <li><strong>Power / Terms:</strong> ${escapeHtml(pin.power_note)}</li>
+    </ul>
+    <div class="actions" style="margin-bottom:8px;">
+      <button id="btn-map-audit-here" class="btn-primary">Audit a Listing Here &rarr;</button>
+    </div>
+    ${st ? `<a href="${escapeHtml(st.rera_portal)}" target="_blank" rel="noopener">Official ${escapeHtml(pin.state)} RERA Portal &rarr;</a>` : ""}
+  `;
+
+  document.getElementById("btn-map-audit-here").addEventListener("click", () => {
+    const idx = CITY_STATE_OPTIONS.findIndex((o) => o.state === pin.state && o.city === pin.city);
+    if (idx >= 0) document.getElementById("global-city-select").value = String(idx);
+    renderContextSnapshot();
+    renderStampCalculator();
+    document.querySelector('.tab[data-tab="listing"]').click();
+  });
+}
+
+function renderLocalityMap() {
+  if (!DATA || !DATA.localityPins) return;
+  const zoomBar = document.getElementById("map-zoom-bar");
+  zoomBar.innerHTML = Object.keys(CITY_CENTERS)
+    .map((k) => `<button class="btn-secondary" data-zoom-city="${escapeHtml(k)}">${escapeHtml(k)}</button>`)
+    .join("");
+
+  const mapEl = document.getElementById("locality-map");
+  if (typeof window.L === "undefined") {
+    mapEl.innerHTML = `<div style="padding:16px; overflow:auto; height:100%;"><strong>Offline Fallback (Map tiles unavailable):</strong><ul>${DATA.localityPins.pins.map((p) => `<li><a href="#" data-pin-loc="${escapeHtml(p.locality)}" style="color:var(--accent)">${escapeHtml(p.locality)} (${escapeHtml(p.city)})</a> — ${escapeHtml(p.risk_summary)}</li>`).join("")}</ul></div>`;
+    mapEl.querySelectorAll("[data-pin-loc]").forEach((a, i) => {
+      a.addEventListener("click", (e) => {
+        e.preventDefault();
+        selectPinOnMap(DATA.localityPins.pins[i]);
+      });
+    });
+    selectPinOnMap(DATA.localityPins.pins[0]);
+    return;
+  }
+
+  MAP_INSTANCE = L.map("locality-map").setView(CITY_CENTERS["All India"].slice(0, 2), CITY_CENTERS["All India"][2]);
+  L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    maxZoom: 18,
+    attribution: "&copy; OpenStreetMap contributors"
+  }).addTo(MAP_INSTANCE);
+
+  const colorMap = { high: "#f87171", moderate: "#fbbf24", low: "#34d399" };
+  DATA.localityPins.pins.forEach((pin) => {
+    const marker = L.circleMarker([pin.lat, pin.lng], {
+      radius: 9,
+      color: colorMap[pin.risk_level] || "#38bdf8",
+      fillColor: colorMap[pin.risk_level] || "#38bdf8",
+      fillOpacity: 0.75,
+      weight: 2
+    }).addTo(MAP_INSTANCE);
+    marker.bindTooltip(`${pin.locality} (${pin.city})`);
+    marker.on("click", () => selectPinOnMap(pin));
+  });
+
+  zoomBar.querySelectorAll("[data-zoom-city]").forEach((btn) => {
+    btn.addEventListener("click", () => {
+      const c = CITY_CENTERS[btn.dataset.zoomCity];
+      if (c && MAP_INSTANCE) MAP_INSTANCE.setView([c[0], c[1]], c[2]);
+      const firstPin = DATA.localityPins.pins.find((p) => p.city === btn.dataset.zoomCity);
+      if (firstPin) selectPinOnMap(firstPin);
+    });
+  });
+
+  selectPinOnMap(DATA.localityPins.pins[0]);
+}
+
 async function init() {
   document.querySelectorAll(".tab").forEach((btn) => {
     btn.addEventListener("click", () => {
@@ -466,6 +565,9 @@ async function init() {
       document.querySelectorAll(".panel").forEach((p) => p.classList.remove("active"));
       btn.classList.add("active");
       document.getElementById("tab-" + btn.dataset.tab).classList.add("active");
+      if (btn.dataset.tab === "map" && MAP_INSTANCE) {
+        setTimeout(() => MAP_INSTANCE.invalidateSize(), 60);
+      }
     });
   });
 
@@ -473,20 +575,21 @@ async function init() {
   document.getElementById("global-city-select").innerHTML = optsHtml;
   renderChecklist();
 
-  const [lintRules, stateRules, stampDuty, cityBenchmarks, pgRents, scamPatterns, escalationPaths] = await Promise.all([
-    fetch("data/lint_rules.json?v=3").then((r) => r.json()),
-    fetch("data/state_rules.json?v=3").then((r) => r.json()),
-    fetch("data/stamp_duty.json?v=3").then((r) => r.json()),
-    fetch("data/city_benchmarks.json?v=3").then((r) => r.json()),
-    fetch("data/pg_rents.json?v=3").then((r) => r.json()),
-    fetch("data/scam_patterns.json?v=3").then((r) => r.json()),
-    fetch("data/escalation_paths.json?v=3").then((r) => r.json())
+  const [lintRules, stateRules, stampDuty, cityBenchmarks, pgRents, scamPatterns, escalationPaths, localityPins] = await Promise.all([
+    fetch("data/lint_rules.json?v=4").then((r) => r.json()),
+    fetch("data/state_rules.json?v=4").then((r) => r.json()),
+    fetch("data/stamp_duty.json?v=4").then((r) => r.json()),
+    fetch("data/city_benchmarks.json?v=4").then((r) => r.json()),
+    fetch("data/pg_rents.json?v=4").then((r) => r.json()),
+    fetch("data/scam_patterns.json?v=4").then((r) => r.json()),
+    fetch("data/escalation_paths.json?v=4").then((r) => r.json()),
+    fetch("data/locality_pins.json?v=4").then((r) => r.json())
   ]);
-  DATA = { lintRules, stateRules, stampDuty, cityBenchmarks, pgRents, scamPatterns, escalationPaths };
+  DATA = { lintRules, stateRules, stampDuty, cityBenchmarks, pgRents, scamPatterns, escalationPaths, localityPins };
 
   if (lintRules.last_reviewed) {
     document.getElementById("rules-reviewed").textContent = "Rules reviewed: " + lintRules.last_reviewed;
-    document.getElementById("top-reviewed").textContent = "v3 • " + lintRules.last_reviewed;
+    document.getElementById("top-reviewed").textContent = "v4 • " + lintRules.last_reviewed;
   }
   if (cityBenchmarks.last_updated) {
     document.getElementById("city-reviewed").textContent = "Benchmarks & statutes last updated: " + cityBenchmarks.last_updated;
@@ -495,6 +598,7 @@ async function init() {
   renderContextSnapshot();
   renderStampCalculator();
   renderCities();
+  renderLocalityMap();
 
   const onContextChange = () => {
     renderContextSnapshot();

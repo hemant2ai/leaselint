@@ -4,7 +4,8 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>leaselint — Indian Rental Lease Linter, Scam Check &amp; Move-In PDF</title>
-  <link rel="stylesheet" href="css/style.css?v=3" />
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
+  <link rel="stylesheet" href="css/style.css?v=4" />
 </head>
 <body>
   <header class="topbar">
@@ -15,7 +16,7 @@
     <div class="badge-row">
       <span class="pill">100% Client-Side</span>
       <span class="pill">Zero Uploads</span>
-      <span class="pill pill-muted" id="top-reviewed">v3 • 2026-12-12</span>
+      <span class="pill pill-muted" id="top-reviewed">v4 • 2026-12-12</span>
     </div>
   </header>
 
@@ -42,6 +43,7 @@
     <button class="tab" data-tab="lease" role="tab" aria-selected="false">Stage 2: Audit Lease &amp; Stamp Duty</button>
     <button class="tab" data-tab="movein" role="tab" aria-selected="false">Stage 3: Move-In Evidence PDF</button>
     <button class="tab" data-tab="cities" role="tab" aria-selected="false">Stage 4: Laws, PG &amp; Escalations</button>
+    <button class="tab" data-tab="map" role="tab" aria-selected="false">Stage 5: Locality Risk Map</button>
   </nav>
 
   <main class="container">
@@ -131,12 +133,31 @@
       <h2>Dispute &amp; Scam Escalation Paths</h2>
       <div id="escalation-grid" class="cities-grid"></div>
     </section>
+
+    <!-- STAGE 5: LOCALITY RISK MAP -->
+    <section id="tab-map" class="panel">
+      <div class="panel-head">
+        <div>
+          <h1>Locality Risk, Rent &amp; Deposit Map (One-Place View)</h1>
+          <p class="muted">Click any locality pin to see typical 2BHK &amp; PG rents, deposit caps, water/flood risks, and 11m stamp duty—powered by OpenStreetMap (zero API keys).</p>
+        </div>
+      </div>
+      <div id="map-zoom-bar" class="actions" style="flex-wrap:wrap; margin-top:0;"></div>
+      <div class="map-layout">
+        <div id="locality-map" class="map-box"></div>
+        <div id="map-detail-card" class="city-card">
+          <h3>Select a Locality Pin</h3>
+          <p class="muted">Click any circle marker on the map (or choose a city above) to inspect local deposit norms, water/power risks, and RERA links.</p>
+        </div>
+      </div>
+    </section>
   </main>
 
   <footer class="footer">
     <span>Open Source (MIT) • <a href="https://github.com/hemant2ai/leaselint" target="_blank" rel="noopener">hemant2ai/leaselint</a> • <span id="rules-reviewed">Rules reviewed: --</span> • Informational tool, not legal advice.</span>
   </footer>
 
-  <script src="js/app.js?v=3"></script>
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+  <script src="js/app.js?v=4"></script>
 </body>
 </html>
