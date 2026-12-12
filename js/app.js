@@ -23,7 +23,7 @@ const CITY_STATE_OPTIONS = [
   { label: "Mumbai (Maharashtra)", city: "Mumbai", state: "Maharashtra" },
   { label: "Pune (Maharashtra)", city: "Pune", state: "Maharashtra" },
   { label: "Delhi (Delhi)", city: "Delhi", state: "Delhi" },
-  { label: "Noida / Lucknow (Uttar Pradesh)", city: "Noida", state: "Uttar Pradesh" },
+  { label: "Noida / Lucknow (Uttar Pradesh)", city: "Delhi", state: "Uttar Pradesh" },
   { label: "Hyderabad (Telangana)", city: "Hyderabad", state: "Telangana" },
   { label: "Chennai (Tamil Nadu)", city: "Chennai", state: "Tamil Nadu" }
 ];
@@ -59,6 +59,13 @@ function escapeHtml(s) {
   return String(s).replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 }
 
+function getContext() {
+  const idx = Number(document.getElementById("global-city-select").value || 0);
+  const loc = CITY_STATE_OPTIONS[idx] || CITY_STATE_OPTIONS[0];
+  const housingType = document.getElementById("global-type-select").value || "flat";
+  return { ...loc, housingType };
+}
+
 function calculateStampDuty(state, rentInr, depositInr, months) {
   const sd = DATA.stampDuty.states[state];
   if (!sd || !rentInr) return null;
@@ -76,20 +83,79 @@ function calculateStampDuty(state, rentInr, depositInr, months) {
   return { duty, regRequired, portal: sd.e_stamp_portal, note: sd.note };
 }
 
-function getSelectedLocation(selectId) {
-  const idx = Number(document.getElementById(selectId).value || 0);
-  return CITY_STATE_OPTIONS[idx] || CITY_STATE_OPTIONS[0];
+function renderContextSnapshot() {
+  if (!DATA) return;
+  const ctx = getContext();
+  const st = DATA.stateRules.states[ctx.state];
+  const bm = DATA.cityBenchmarks.cities.find((c) => c.city.toLowerCase() === ctx.city.toLowerCase());
+  const pg = DATA.pgRents.cities[ctx.city];
+  const stamp = calculateStampDuty(ctx.state, 30000, 150000, 11);
+
+  const chips = [];
+  if (st) {
+    const capTxt = st.deposit_cap_residential_months ? `${st.deposit_cap_residential_months}x statutory cap` : "No statutory cap";
+    chips.push(`<span class="snap-chip"><strong>${escapeHtml(ctx.state)}:</strong> ${capTxt}</span>`);
+  }
+  if (ctx.housingType === "pg" && pg) {
+    chips.push(`<span class="snap-chip"><strong>PG Double Sharing:</strong> INR ${pg.double_sharing_inr[0].toLocaleString("en-IN")}–${pg.double_sharing_inr[1].toLocaleString("en-IN")}</span>`);
+  } else if (bm) {
+    chips.push(`<span class="snap-chip"><strong>${escapeHtml(bm.city)} Norm:</strong> ${escapeHtml(bm.deposit_norm_months)}x deposit</span>`);
+    if (bm.rental_yield_pct) chips.push(`<span class="snap-chip"><strong>Yield:</strong> ${bm.rental_yield_pct}% (${escapeHtml(bm.rent_trend_yoy)})</span>`);
+  }
+  if (stamp) {
+    chips.push(`<span class="snap-chip"><strong>11m e-Stamp:</strong> INR ${stamp.duty}</span>`);
+  }
+  document.getElementById("context-snapshot").innerHTML = chips.join("");
+}
+
+function renderStampCalculator() {
+  if (!DATA) return;
+  const ctx = getContext();
+  const rent = Math.max(0, Number(document.getElementById("calc-rent").value || 0));
+  const deposit = Math.max(0, Number(document.getElementById("calc-deposit").value || 0));
+  const months = Math.max(1, Number(document.getElementById("calc-months").value || 11));
+  const stamp = calculateStampDuty(ctx.state, rent, deposit, months);
+  const tax = DATA.stampDuty.tax_thresholds;
+  const panNeeded = rent > tax.hra_pan_monthly_inr ? "Yes (> INR 8,333/mo)" : "No";
+  const tdsNeeded = rent > tax.tds_194ib_monthly_inr ? `2% TDS (INR ${Math.round(rent * 0.02).toLocaleString("en-IN")}/mo)` : "Not required (<= 50k)";
+
+  document.getElementById("calc-output").innerHTML = `
+    <div class="metric-card"><div class="metric-label">${escapeHtml(ctx.state)} Stamp Duty (${months}m)</div><div class="metric-value">${stamp ? fmtInr(stamp.duty) : "Enter Rent"}</div></div>
+    <div class="metric-card"><div class="metric-label">Registration Required?</div><div class="metric-value">${stamp ? (stamp.regRequired ? "Yes (Compulsory)" : "No (e-Stamp)") : "N/A"}</div></div>
+    <div class="metric-card"><div class="metric-label">Landlord PAN (HRA)</div><div class="metric-value" style="font-size:15px;">${panNeeded}</div></div>
+    <div class="metric-card"><div class="metric-label">Sec 194-IB TDS</div><div class="metric-value" style="font-size:15px;">${tdsNeeded}</div></div>
+  `;
 }
 
 function runListingCheck() {
   if (!DATA) return;
+  const ctx = getContext();
   const text = document.getElementById("listing-input").value.trim();
-  const loc = getSelectedLocation("listing-city-select");
   const metricsEl = document.getElementById("listing-metrics");
+  const pgEl = document.getElementById("listing-pg-panel");
   const resEl = document.getElementById("listing-results");
+
+  const pg = DATA.pgRents.cities[ctx.city];
+  if (ctx.housingType === "pg" && pg) {
+    pgEl.innerHTML = `
+      <div class="finding INFO">
+        <div><span class="sev">PG BENCHMARK</span><strong>${escapeHtml(ctx.city)} PG / Shared Room Fairness Bands</strong></div>
+        <p class="muted" style="margin-top:6px;">
+          Single: <strong>INR ${pg.single_sharing_inr[0].toLocaleString("en-IN")}–${pg.single_sharing_inr[1].toLocaleString("en-IN")}</strong> •
+          Double: <strong>INR ${pg.double_sharing_inr[0].toLocaleString("en-IN")}–${pg.double_sharing_inr[1].toLocaleString("en-IN")}</strong> •
+          Triple: <strong>INR ${pg.triple_sharing_inr[0].toLocaleString("en-IN")}–${pg.triple_sharing_inr[1].toLocaleString("en-IN")}</strong> •
+          Typical Deposit: <strong>INR ${pg.typical_deposit_inr[0].toLocaleString("en-IN")}–${pg.typical_deposit_inr[1].toLocaleString("en-IN")}</strong>
+        </p>
+        <div class="counter-box">${escapeHtml(pg.note)}</div>
+      </div>
+    `;
+  } else {
+    pgEl.innerHTML = "";
+  }
+
   if (!text) {
     metricsEl.innerHTML = "";
-    resEl.innerHTML = '<div class="finding INFO"><span class="sev">INFO</span>Paste a rental post above to analyze it.</div>';
+    resEl.innerHTML = '<div class="finding INFO"><span class="sev">INFO</span>Paste a rental listing or Telegram message above to check for scams and deposit fairness.</div>';
     return;
   }
 
@@ -118,8 +184,8 @@ function runListingCheck() {
     }
   }
 
-  const stRule = DATA.stateRules.states[loc.state];
-  const cityBm = DATA.cityBenchmarks.cities.find((c) => c.city.toLowerCase() === loc.city.toLowerCase());
+  const stRule = DATA.stateRules.states[ctx.state];
+  const cityBm = DATA.cityBenchmarks.cities.find((c) => c.city.toLowerCase() === ctx.city.toLowerCase());
   if (m.multiple != null) {
     const cap = stRule ? stRule.deposit_cap_residential_months : null;
     if (cap != null && m.multiple > cap) {
@@ -127,10 +193,10 @@ function runListingCheck() {
         id: "SC005",
         stage: "agreement",
         severity: "ERROR",
-        title: `Deposit (${m.multiple}x) Exceeds ${loc.state} Cap (${cap}x)`,
+        title: `Deposit (${m.multiple}x) Exceeds ${ctx.state} Cap (${cap}x)`,
         why: stRule.deposit_cap_note,
         citation: stRule.source_url,
-        action: `Negotiate down to <= ${cap} months or cite ${loc.state} tenancy rules.`,
+        action: `Negotiate down to <= ${cap} months or cite ${ctx.state} tenancy rules.`,
         match: `${fmtInr(m.deposit)} / ${fmtInr(m.rent)}`
       });
     } else if (m.multiple > 6) {
@@ -140,7 +206,7 @@ function runListingCheck() {
         stage: "agreement",
         severity: "WARN",
         title: `High Deposit Multiple (${m.multiple}x)`,
-        why: `Market norm in ${loc.city} is ${norm} months; Model Tenancy Act (2021) recommends 2 months.`,
+        why: `Market norm in ${ctx.city} is ${norm} months; Model Tenancy Act (2021) recommends 2 months.`,
         citation: DATA.stateRules.model_tenancy_act_2021.source_url,
         action: "Negotiate deposit before paying any token advance.",
         match: `${fmtInr(m.deposit)} / ${fmtInr(m.rent)}`
@@ -149,7 +215,7 @@ function runListingCheck() {
   }
 
   if (!findings.length) {
-    resEl.innerHTML = '<div class="finding OK"><span class="sev">OK</span><strong>No obvious scam or extreme deposit flags detected.</strong> Always inspect the flat in person before paying any token.</div>';
+    resEl.innerHTML = '<div class="finding OK"><span class="sev">OK</span><strong>No obvious scam or extreme deposit flags detected.</strong> Always inspect the property in person before paying any token.</div>';
     return;
   }
   resEl.innerHTML = findings.map((f) => `
@@ -167,9 +233,9 @@ function runListingCheck() {
 
 function runLeaseLint() {
   if (!DATA) return;
+  const ctx = getContext();
   const text = document.getElementById("lease-input").value.trim();
-  const loc = getSelectedLocation("lease-city-select");
-  const months = Math.max(1, Number(document.getElementById("lease-months").value || 11));
+  const months = Math.max(1, Number(document.getElementById("calc-months").value || 11));
   const sumEl = document.getElementById("lease-summary");
   const resEl = document.getElementById("lease-results");
   const escEl = document.getElementById("lease-escalations");
@@ -181,6 +247,10 @@ function runLeaseLint() {
   }
 
   const m = extractListingMetrics(text);
+  if (m.rent) document.getElementById("calc-rent").value = m.rent;
+  if (m.deposit) document.getElementById("calc-deposit").value = m.deposit;
+  renderStampCalculator();
+
   const tax = DATA.stampDuty.tax_thresholds;
   const findings = [];
 
@@ -210,17 +280,17 @@ function runLeaseLint() {
     });
   }
 
-  const stRule = DATA.stateRules.states[loc.state];
-  const cityBm = DATA.cityBenchmarks.cities.find((c) => c.city.toLowerCase() === loc.city.toLowerCase());
+  const stRule = DATA.stateRules.states[ctx.state];
+  const cityBm = DATA.cityBenchmarks.cities.find((c) => c.city.toLowerCase() === ctx.city.toLowerCase());
   if (m.multiple != null && stRule) {
     const cap = stRule.deposit_cap_residential_months;
     if (cap != null && m.multiple > cap) {
       findings.push({
         id: "LL014",
         severity: "ERROR",
-        title: `Deposit (${m.multiple}x) Exceeds ${loc.state} Statutory Cap (${cap}x)`,
+        title: `Deposit (${m.multiple}x) Exceeds ${ctx.state} Statutory Cap (${cap}x)`,
         why: stRule.deposit_cap_note,
-        counter: `Cap residential security deposit at ${cap} months' rent per ${loc.state} tenancy law.`
+        counter: `Cap residential security deposit at ${cap} months' rent per ${ctx.state} tenancy law.`
       });
     } else if (cityBm && m.multiple > cityBm.deposit_norm_mid * 1.5) {
       findings.push({
@@ -233,14 +303,12 @@ function runLeaseLint() {
     }
   }
 
-  const stamp = calculateStampDuty(loc.state, m.rent, m.deposit, months);
   const errors = findings.filter((f) => f.severity === "ERROR").length;
   const warns = findings.filter((f) => f.severity === "WARN").length;
   sumEl.innerHTML = `
     <div class="metric-card"><div class="metric-label">Critical Clauses</div><div class="metric-value" style="color:var(--err)">${errors}</div></div>
     <div class="metric-card"><div class="metric-label">Warnings</div><div class="metric-value" style="color:var(--warn)">${warns}</div></div>
-    <div class="metric-card"><div class="metric-label">${escapeHtml(loc.state)} Stamp Duty (${months}m)</div><div class="metric-value">${stamp ? fmtInr(stamp.duty) : "Enter Rent"}</div></div>
-    <div class="metric-card"><div class="metric-label">Registration Required?</div><div class="metric-value">${stamp ? (stamp.regRequired ? "Yes" : "No (e-Stamp)") : "N/A"}</div></div>
+    <div class="metric-card"><div class="metric-label">Total Findings</div><div class="metric-value">${findings.length}</div></div>
   `;
 
   if (!findings.length) {
@@ -342,6 +410,13 @@ function exportMoveInPdf() {
   URL.revokeObjectURL(url);
 }
 
+function updateChecklistCounter() {
+  const issues = Array.from(document.querySelectorAll(".check-item select")).filter((s) => s.value === "ISSUE").length;
+  const el = document.getElementById("checklist-counter");
+  el.textContent = `${issues} Issue${issues === 1 ? "" : "s"} Flagged`;
+  el.style.color = issues > 0 ? "var(--warn)" : "var(--ok)";
+}
+
 function renderChecklist() {
   document.getElementById("checklist-grid").innerHTML = CHECKLIST_ITEMS.map((item) => `
     <div class="check-item">
@@ -349,7 +424,9 @@ function renderChecklist() {
       <select><option value="OK">OK</option><option value="ISSUE">ISSUE</option><option value="N/A">N/A</option></select>
     </div>
   `).join("");
+  document.querySelectorAll(".check-item select").forEach((s) => s.addEventListener("change", updateChecklistCounter));
   document.getElementById("mi-date").value = new Date().toISOString().slice(0, 10);
+  updateChecklistCounter();
 }
 
 function renderCities() {
@@ -357,11 +434,13 @@ function renderCities() {
     `Model Tenancy Act (2021): ${DATA.stateRules.model_tenancy_act_2021.residential_deposit_cap_months}-month residential deposit cap; adoption varies by state.`;
   document.getElementById("cities-grid").innerHTML = DATA.cityBenchmarks.cities.map((c) => {
     const st = DATA.stateRules.states[c.state];
+    const pg = DATA.pgRents.cities[c.city];
     return `
       <div class="city-card">
         <h3>${escapeHtml(c.city)} (${escapeHtml(c.state)})</h3>
         <div class="muted">Market Deposit: <strong>${escapeHtml(c.deposit_norm_months)} months</strong>${c.rental_yield_pct ? ` • Yield: <strong>${c.rental_yield_pct}%</strong>` : ""}</div>
         <div class="muted">Rent Trend: ${escapeHtml(c.rent_trend_yoy)}</div>
+        ${pg ? `<div class="muted">PG Double Sharing: <strong>INR ${pg.double_sharing_inr[0].toLocaleString("en-IN")}–${pg.double_sharing_inr[1].toLocaleString("en-IN")}</strong></div>` : ""}
         ${st ? `<p class="muted" style="margin-top:6px;"><strong>Law:</strong> ${escapeHtml(st.deposit_cap_note)}</p>` : ""}
         <ul>${c.local_risks.map((r) => `<li>${escapeHtml(r)}</li>`).join("")}</ul>
         <a href="${escapeHtml(c.rera_portal)}" target="_blank" rel="noopener">State RERA Portal &rarr;</a>
@@ -391,25 +470,43 @@ async function init() {
   });
 
   const optsHtml = CITY_STATE_OPTIONS.map((o, i) => `<option value="${i}">${escapeHtml(o.label)}</option>`).join("");
-  document.getElementById("listing-city-select").innerHTML = optsHtml;
-  document.getElementById("lease-city-select").innerHTML = optsHtml;
+  document.getElementById("global-city-select").innerHTML = optsHtml;
   renderChecklist();
 
-  const [lintRules, stateRules, stampDuty, cityBenchmarks, scamPatterns, escalationPaths] = await Promise.all([
-    fetch("data/lint_rules.json").then((r) => r.json()),
-    fetch("data/state_rules.json").then((r) => r.json()),
-    fetch("data/stamp_duty.json").then((r) => r.json()),
-    fetch("data/city_benchmarks.json").then((r) => r.json()),
-    fetch("data/scam_patterns.json").then((r) => r.json()),
-    fetch("data/escalation_paths.json").then((r) => r.json())
+  const [lintRules, stateRules, stampDuty, cityBenchmarks, pgRents, scamPatterns, escalationPaths] = await Promise.all([
+    fetch("data/lint_rules.json?v=3").then((r) => r.json()),
+    fetch("data/state_rules.json?v=3").then((r) => r.json()),
+    fetch("data/stamp_duty.json?v=3").then((r) => r.json()),
+    fetch("data/city_benchmarks.json?v=3").then((r) => r.json()),
+    fetch("data/pg_rents.json?v=3").then((r) => r.json()),
+    fetch("data/scam_patterns.json?v=3").then((r) => r.json()),
+    fetch("data/escalation_paths.json?v=3").then((r) => r.json())
   ]);
-  DATA = { lintRules, stateRules, stampDuty, cityBenchmarks, scamPatterns, escalationPaths };
+  DATA = { lintRules, stateRules, stampDuty, cityBenchmarks, pgRents, scamPatterns, escalationPaths };
 
-  const revEl = document.getElementById("rules-reviewed");
-  if (revEl && lintRules.last_reviewed) revEl.textContent = "Rules reviewed: " + lintRules.last_reviewed;
-  const cityRevEl = document.getElementById("city-reviewed");
-  if (cityRevEl && cityBenchmarks.last_updated) cityRevEl.textContent = "Benchmarks & statutes last updated: " + cityBenchmarks.last_updated;
+  if (lintRules.last_reviewed) {
+    document.getElementById("rules-reviewed").textContent = "Rules reviewed: " + lintRules.last_reviewed;
+    document.getElementById("top-reviewed").textContent = "v3 • " + lintRules.last_reviewed;
+  }
+  if (cityBenchmarks.last_updated) {
+    document.getElementById("city-reviewed").textContent = "Benchmarks & statutes last updated: " + cityBenchmarks.last_updated;
+  }
+
+  renderContextSnapshot();
+  renderStampCalculator();
   renderCities();
+
+  const onContextChange = () => {
+    renderContextSnapshot();
+    renderStampCalculator();
+    runListingCheck();
+    if (document.getElementById("lease-input").value.trim()) runLeaseLint();
+  };
+  document.getElementById("global-city-select").addEventListener("change", onContextChange);
+  document.getElementById("global-type-select").addEventListener("change", onContextChange);
+  ["calc-rent", "calc-deposit", "calc-months"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", renderStampCalculator)
+  );
 
   document.getElementById("btn-run-listing").addEventListener("click", runListingCheck);
   document.getElementById("btn-run-lease").addEventListener("click", runLeaseLint);
