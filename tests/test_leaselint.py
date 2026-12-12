@@ -15,7 +15,9 @@ class TestLeaseLint(unittest.TestCase):
     def test_rules_and_city_data_valid(self) -> None:
         rules = json.loads((ROOT / "data" / "lint_rules.json").read_text(encoding="utf-8"))
         cities = json.loads((ROOT / "data" / "city_rules.json").read_text(encoding="utf-8"))
-        self.assertGreaterEqual(len(rules["lease_rules"]), 8)
+        self.assertIn("last_reviewed", rules)
+        self.assertIn("last_reviewed", cities)
+        self.assertGreaterEqual(len(rules["lease_rules"]), 9)
         self.assertGreaterEqual(len(rules["scam_rules"]), 3)
         self.assertGreaterEqual(len(cities["cities"]), 6)
 
@@ -34,6 +36,11 @@ class TestLeaseLint(unittest.TestCase):
         self.assertIn("LL006", ids)
         self.assertIn("LL008", ids)  # missing PAN
         self.assertGreaterEqual(res["errors"], 2)
+
+        sample_res = leaselint.lint_lease((ROOT / "examples" / "sample_bengaluru_lease.txt").read_text(encoding="utf-8"))
+        sample_ids = {f["id"] for f in sample_res["findings"]}
+        self.assertIn("LL001", sample_ids)
+        self.assertIn("LL009", sample_ids)
 
     def test_clean_lease_has_zero_errors(self) -> None:
         good_lease = """

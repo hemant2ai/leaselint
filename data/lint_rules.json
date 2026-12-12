@@ -1,11 +1,12 @@
 {
   "version": 1,
+  "last_reviewed": "2026-12-12",
   "lease_rules": [
     {
       "id": "LL001",
       "severity": "ERROR",
       "title": "Automatic Painting / Deep-Cleaning Deduction",
-      "pattern": "(?i)(painting|whitewash|deep[- ]?clean(ing)?|distemper).{0,60}(deduct(ed)?|forfeit|retain|adjust|from (the )?(security )?deposit)",
+      "pattern": "(?i)(painting|repainting|whitewash|deep[- ]?clean(ing)?|distemper).{0,60}(deduct(ed)?|forfeit|retain|adjust|charge|from (the )?(security )?deposit)",
       "why": "Allows the landlord to deduct 1 month's rent or an arbitrary sum for painting/cleaning regardless of actual flat condition or normal wear and tear.",
       "counter_clause": "Normal wear and tear is excluded. Painting or cleaning deductions apply only if walls/fixtures have documented damage beyond normal wear, supported by itemized bills."
     },
@@ -65,6 +66,14 @@
       "invert": true,
       "why": "No PAN mention detected. Under Indian Income Tax rules, if annual rent exceeds INR 1,00,000 (INR 8,333/month), you need the landlord's PAN to claim HRA.",
       "counter_clause": "Include the Lessor's valid PAN in the agreement header for HRA compliance (mandatory when annual rent > INR 1,00,000)."
+    },
+    {
+      "id": "LL009",
+      "severity": "WARN",
+      "title": "Duplicate Broker / Admin Maintenance Fee",
+      "pattern": "(?i)(broker|agent|platform|admin).{0,40}(maintenance|renewal|society) (fee|charge)",
+      "why": "Charges an extra broker or platform maintenance/renewal fee on top of monthly society maintenance.",
+      "counter_clause": "No recurring broker, platform, or admin maintenance fee shall apply; society maintenance is paid directly as per actual society bills."
     }
   ],
   "scam_rules": [
@@ -72,7 +81,7 @@
       "id": "SC001",
       "severity": "ERROR",
       "title": "Advance Gate-Pass / Visit Token Requested",
-      "pattern": "(?i)(gate[- ]?pass|visiting (charge|fee)|token (amount|money)|refundable (visit|booking)|id card.{0,30}pay).{0,60}(before|prior|visit|viewing|see(ing)?)",
+      "pattern": "(?i)(gate[- ]?pass|visiting (charge|fee)|site visit (confirmation )?fee|token (amount|money)|refundable (visit|booking)|id card.{0,30}pay).{0,60}(before|prior|visit|viewing|see(ing)?)",
       "why": "Classic Indian rental scam: fraudsters ask for INR 1,000-5,000 as a 'society gate-pass' or 'visit token' before showing the flat, then block your number."
     },
     {

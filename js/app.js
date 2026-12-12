@@ -274,6 +274,10 @@ async function init() {
   ]);
   LINT_RULES = await rulesRes.json();
   CITY_RULES = await citiesRes.json();
+  const revEl = document.getElementById("rules-reviewed");
+  if (revEl && LINT_RULES.last_reviewed) revEl.textContent = "Rules reviewed: " + LINT_RULES.last_reviewed;
+  const cityRevEl = document.getElementById("city-reviewed");
+  if (cityRevEl && CITY_RULES.last_reviewed) cityRevEl.textContent = "City benchmarks last reviewed: " + CITY_RULES.last_reviewed + " (report stale data via GitHub Issues)";
   renderCities();
 
   document.getElementById("btn-run-listing").addEventListener("click", runListingCheck);

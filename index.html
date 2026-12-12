@@ -48,7 +48,7 @@
       <div class="panel-head">
         <div>
           <h1>Rental Agreement Clause Linter</h1>
-          <p class="muted">Detects predatory painting deductions, asymmetric lock-ins, >10% hikes, and missing HRA PAN.</p>
+          <p class="muted">Detects predatory painting deductions, asymmetric lock-ins, &gt;10% hikes, and missing HRA PAN. A flagged clause is a prompt to negotiate—not a determination that the clause is legally invalid.</p>
         </div>
         <button id="btn-sample-lease" class="btn-secondary">Load Sample Predatory Lease</button>
       </div>
@@ -90,6 +90,7 @@
         <div>
           <h1>Indian City Deposit Norms, Water Risks &amp; RERA Portals</h1>
           <p class="muted" id="mta-note">Model Tenancy Act (2021): recommends 2 months' residential security deposit cap.</p>
+          <p class="muted" id="city-reviewed" style="margin-top:4px;"></p>
         </div>
       </div>
       <div id="cities-grid" class="cities-grid"></div>
@@ -97,7 +98,7 @@
   </main>
 
   <footer class="footer">
-    <span>Open Source (MIT) • <a href="https://github.com/hemant2ai/leaselint" target="_blank" rel="noopener">hemant2ai/leaselint</a> • Informational tool, not legal advice.</span>
+    <span>Open Source (MIT) • <a href="https://github.com/hemant2ai/leaselint" target="_blank" rel="noopener">hemant2ai/leaselint</a> • <span id="rules-reviewed">Rules reviewed: --</span> • A flagged clause is a prompt to negotiate or seek legal review, not legal advice.</span>
   </footer>
 
   <script src="js/app.js"></script>
