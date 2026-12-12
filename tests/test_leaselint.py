@@ -25,7 +25,9 @@ class TestLeaseLint(unittest.TestCase):
         self.assertGreaterEqual(len(data["escalation_paths"]["paths"]), 3)
         pins_doc = json.loads((ROOT / "data" / "locality_pins.json").read_text(encoding="utf-8"))
         self.assertIn("last_updated", pins_doc)
-        self.assertGreaterEqual(len(pins_doc["pins"]), 14)
+        self.assertGreaterEqual(len(pins_doc["pins"]), 30)
+        delhi_pins = [p for p in pins_doc["pins"] if p["city"] == "Delhi"]
+        self.assertGreaterEqual(len(delhi_pins), 6)
 
     def test_predatory_lease_triggers_errors_and_escalations(self) -> None:
         bad_lease = """

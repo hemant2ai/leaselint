@@ -3,6 +3,102 @@
   "source_url": "https://www.openstreetmap.org/",
   "pins": [
     {
+      "locality": "Malviya Nagar (South Delhi)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "lat": 28.5298,
+      "lng": 77.2116,
+      "risk_level": "low",
+      "typical_2bhk_inr": [28000, 45000],
+      "risk_summary": "1-2 month deposit norm; mandatory local police verification.",
+      "water_note": "DJB supply; verify booster pump and terrace tank access.",
+      "power_note": "Confirm BSES domestic meter vs. sub-meter billing."
+    },
+    {
+      "locality": "Saket / Hauz Khas",
+      "city": "Delhi",
+      "state": "Delhi",
+      "lat": 28.5245,
+      "lng": 77.2066,
+      "risk_level": "moderate",
+      "typical_2bhk_inr": [35000, 58000],
+      "risk_summary": "Premium South Delhi rents; watch builder-floor parking & stilt disputes.",
+      "water_note": "DJB + borewell mix; check overhead tank sharing.",
+      "power_note": "Verify BSES direct billing and inverter/DG split."
+    },
+    {
+      "locality": "Dwarka (Sector 6-12)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "lat": 28.5921,
+      "lng": 77.0460,
+      "risk_level": "low",
+      "typical_2bhk_inr": [22000, 34000],
+      "risk_summary": "CGHS society rules (bachelor NOC, shifting charges); Blue/Airport Metro access.",
+      "water_note": "Check society water timing and summer tanker fee.",
+      "power_note": "Society maintenance + DG backup billed separately."
+    },
+    {
+      "locality": "Laxmi Nagar / Preet Vihar (East Delhi)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "lat": 28.6304,
+      "lng": 77.2773,
+      "risk_level": "high",
+      "typical_2bhk_inr": [15000, 24000],
+      "risk_summary": "Dense coaching/PG hub; frequent sub-meter electricity overcharging & verbal leases.",
+      "water_note": "Check groundwater TDS and pump timing in narrow lanes.",
+      "power_note": "Insist on written BSES/TPDDL unit rate—avoid INR 10-12/unit flat sub-meters."
+    },
+    {
+      "locality": "Rohini (Sector 7-15, North Delhi)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "lat": 28.7163,
+      "lng": 77.1167,
+      "risk_level": "low",
+      "typical_2bhk_inr": [16000, 26000],
+      "risk_summary": "Affordable DDA/society flats; 1-2x deposit norm.",
+      "water_note": "DJB supply generally steady; verify terrace tank access.",
+      "power_note": "Check TPDDL domestic meter."
+    },
+    {
+      "locality": "Gurugram (DLF Phase 2-4 / Cyber City)",
+      "city": "Delhi",
+      "state": "Delhi",
+      "lat": 28.4894,
+      "lng": 77.0890,
+      "risk_level": "moderate",
+      "typical_2bhk_inr": [34000, 56000],
+      "risk_summary": "High DG backup rates (INR 18-28/unit) & prepaid meter deductions.",
+      "water_note": "Verify GMDA vs. tanker charges in U-Block/high-rises.",
+      "power_note": "Check dual-meter DHBVN + DG rate in writing."
+    },
+    {
+      "locality": "Noida Sector 62",
+      "city": "Delhi",
+      "state": "Uttar Pradesh",
+      "lat": 28.6279,
+      "lng": 77.3649,
+      "risk_level": "moderate",
+      "typical_2bhk_inr": [20000, 32000],
+      "risk_summary": "UP MTA 2-month deposit cap applies; watch prepaid dual-meter DG rates.",
+      "water_note": "Check RO/TDS levels and municipal supply timing.",
+      "power_note": "Verify prepaid meter deduction rules before paying maintenance."
+    },
+    {
+      "locality": "Noida Extension / Greater Noida West",
+      "city": "Delhi",
+      "state": "Uttar Pradesh",
+      "lat": 28.6067,
+      "lng": 77.4366,
+      "risk_level": "moderate",
+      "typical_2bhk_inr": [14000, 22000],
+      "risk_summary": "UP MTA 2x cap applies; check society OC & lift/DG reliability.",
+      "water_note": "High groundwater hardness (TDS > 500 ppm); RO essential.",
+      "power_note": "Prepaid electricity + maintenance auto-deduction common."
+    },
+    {
       "locality": "Bellandur",
       "city": "Bengaluru",
       "state": "Karnataka",
@@ -51,6 +147,30 @@
       "power_note": "Check inverter/DG inclusion in rent."
     },
     {
+      "locality": "HSR Layout",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "lat": 12.9121,
+      "lng": 77.6446,
+      "risk_level": "moderate",
+      "typical_2bhk_inr": [32000, 48000],
+      "risk_summary": "Startup hub; strict 1-month painting & 6-month lock-in clauses common.",
+      "water_note": "Verify Cauvery vs. borewell in Sectors 1-7.",
+      "power_note": "Check BESCOM domestic meter."
+    },
+    {
+      "locality": "Electronic City (Phase 1-2)",
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "lat": 12.8399,
+      "lng": 77.6770,
+      "risk_level": "low",
+      "typical_2bhk_inr": [20000, 30000],
+      "risk_summary": "Lower rent & deposit multiples (4-6x) than ORR; longer commute to CBD.",
+      "water_note": "Check society borewell/tanker reliability.",
+      "power_note": "Confirm Yellow Line Metro / DG backup status."
+    },
+    {
       "locality": "Powai",
       "city": "Mumbai",
       "state": "Maharashtra",
@@ -75,28 +195,40 @@
       "power_note": "Verify society shifting charges upfront."
     },
     {
-      "locality": "Noida Sector 62",
-      "city": "Delhi",
-      "state": "Uttar Pradesh",
-      "lat": 28.6279,
-      "lng": 77.3649,
+      "locality": "Bandra West / Khar",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "lat": 19.0596,
+      "lng": 72.8295,
       "risk_level": "moderate",
-      "typical_2bhk_inr": [20000, 32000],
-      "risk_summary": "UP MTA 2-month deposit cap applies; watch prepaid dual-meter DG rates (INR 18-28/unit).",
-      "water_note": "Check RO/TDS levels and municipal supply timing.",
-      "power_note": "Verify prepaid meter deduction rules before paying maintenance."
+      "typical_2bhk_inr": [75000, 125000],
+      "risk_summary": "Section 194-IB 2% TDS applies (>50k/mo); strict society interview & NOC.",
+      "water_note": "Coastal humidity causes dampness; inspect balconies/wardrobes.",
+      "power_note": "E-registered Leave & License mandatory."
     },
     {
-      "locality": "Malviya Nagar (South Delhi)",
-      "city": "Delhi",
-      "state": "Delhi",
-      "lat": 28.5298,
-      "lng": 77.2116,
+      "locality": "Lower Parel / Worli",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "lat": 18.9977,
+      "lng": 72.8376,
+      "risk_level": "moderate",
+      "typical_2bhk_inr": [80000, 140000],
+      "risk_summary": "Section 194-IB 2% TDS applies; high society maintenance & shifting deposits.",
+      "water_note": "High-rise BMC supply; check pressure on upper floors.",
+      "power_note": "Confirm BEST meter & covered parking."
+    },
+    {
+      "locality": "Thane West (Ghodbunder Rd)",
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "lat": 19.2403,
+      "lng": 72.9711,
       "risk_level": "low",
-      "typical_2bhk_inr": [26000, 42000],
-      "risk_summary": "1-2 month deposit norm; mandatory local police verification.",
-      "water_note": "DJB supply; verify booster pump and terrace tank access.",
-      "power_note": "Confirm BSES domestic meter vs. sub-meter billing."
+      "typical_2bhk_inr": [26000, 40000],
+      "risk_summary": "Lower rents with 3-4x deposits; check peak-hour commute to South Mumbai/BKC.",
+      "water_note": "TMC water + tanker top-up in newer towers.",
+      "power_note": "MSEDCL billing; check society maintenance."
     },
     {
       "locality": "Hinjewadi",
@@ -111,16 +243,40 @@
       "power_note": "Check Leave & License e-registration & covered parking in writing."
     },
     {
+      "locality": "Wakad",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "lat": 18.5987,
+      "lng": 73.7688,
+      "risk_level": "high",
+      "typical_2bhk_inr": [24000, 36000],
+      "risk_summary": "Summer tanker surcharges & strict bachelor society rules.",
+      "water_note": "Verify PCMC supply hours vs. private tanker charges.",
+      "power_note": "Check MSEDCL meter & DG backup."
+    },
+    {
       "locality": "Kharadi",
       "city": "Pune",
       "state": "Maharashtra",
       "lat": 18.5514,
       "lng": 73.9348,
       "risk_level": "moderate",
-      "typical_2bhk_inr": [25000, 38000],
+      "typical_2bhk_inr": [26000, 40000],
       "risk_summary": "Tanker surcharges in newer high-rises & renewal brokerage clauses.",
       "water_note": "Verify PMC vs. tanker water split.",
       "power_note": "Ensure 1-month renewal brokerage is struck out."
+    },
+    {
+      "locality": "Baner / Balewadi",
+      "city": "Pune",
+      "state": "Maharashtra",
+      "lat": 18.5590,
+      "lng": 73.7868,
+      "risk_level": "low",
+      "typical_2bhk_inr": [28000, 44000],
+      "risk_summary": "Popular IT/family belt; 2-3x deposit norm with e-registered Leave & License.",
+      "water_note": "Check society overhead tank capacity.",
+      "power_note": "Verify covered parking & inverter wiring."
     },
     {
       "locality": "Gachibowli",
@@ -129,7 +285,7 @@
       "lat": 17.4401,
       "lng": 78.3489,
       "risk_level": "moderate",
-      "typical_2bhk_inr": [26000, 42000],
+      "typical_2bhk_inr": [28000, 44000],
       "risk_summary": "Fast +15% YoY rent growth; check HMWSSB vs. tanker charges.",
       "water_note": "Summer water scarcity in dense high-rises.",
       "power_note": "Record exact electricity meter reading in move-in PDF."
@@ -145,6 +301,30 @@
       "risk_summary": "Verify geyser/chimney repair responsibility and tanker billing.",
       "water_note": "Check borewell vs. Manjeera supply.",
       "power_note": "Verify DG backup hours."
+    },
+    {
+      "locality": "Madhapur / HITEC City",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "lat": 17.4486,
+      "lng": 78.3908,
+      "risk_level": "moderate",
+      "typical_2bhk_inr": [26000, 42000],
+      "risk_summary": "Dense PG & flat corridor; watch sub-meter power billing in hostels.",
+      "water_note": "Confirm tanker cost inclusion in monthly maintenance.",
+      "power_note": "Check TSSPDCL domestic vs. commercial tariff."
+    },
+    {
+      "locality": "Miyapur",
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "lat": 17.4968,
+      "lng": 78.3614,
+      "risk_level": "low",
+      "typical_2bhk_inr": [17000, 26000],
+      "risk_summary": "Metro Red Line terminus; affordable 2-3x deposits.",
+      "water_note": "Check Manjeera water schedule.",
+      "power_note": "Check inverter/DG availability."
     },
     {
       "locality": "Velachery",
@@ -169,6 +349,30 @@
       "risk_summary": "Flood-prone pockets & tanker water costs; TNRRRLT 3-month deposit cap.",
       "water_note": "Verify Metro Water vs. tanker/RO TDS.",
       "power_note": "Check AC/DG sub-meter rates."
+    },
+    {
+      "locality": "Anna Nagar",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "lat": 13.0850,
+      "lng": 80.2101,
+      "risk_level": "low",
+      "typical_2bhk_inr": [26000, 42000],
+      "risk_summary": "Well-drained residential grid; 6-10x market deposit asks vs. 3x TNRRRLT cap.",
+      "water_note": "Metro Water + decent groundwater.",
+      "power_note": "TNEB domestic meter; register under TNRRRLT."
+    },
+    {
+      "locality": "Adyar / Thiruvanmiyur",
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "lat": 13.0012,
+      "lng": 80.2565,
+      "risk_level": "low",
+      "typical_2bhk_inr": [28000, 45000],
+      "risk_summary": "Coastal humidity & high market deposit asks; cite TNRRRLT 3-month cap.",
+      "water_note": "Check borewell salinity near coast.",
+      "power_note": "Verify AC/corrosion maintenance terms."
     }
   ]
 }
