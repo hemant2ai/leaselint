@@ -1,0 +1,67 @@
+{
+  "last_updated": "2026-12-12",
+  "tax_thresholds": {
+    "hra_pan_monthly_inr": 8333,
+    "hra_pan_annual_inr": 100000,
+    "tds_194ib_monthly_inr": 50000,
+    "tds_194ib_rate_pct": 2.0,
+    "tds_effective_note": "Section 194-IB TDS reduced from 5% to 2% effective Oct 2024 for individuals/HUF paying > INR 50,000/month.",
+    "source_url": "https://www.incometax.gov.in/"
+  },
+  "states": {
+    "Karnataka": {
+      "short_term_max_months": 11,
+      "short_term_flat_inr": 200,
+      "long_term_rate_pct_annual_rent": 1.0,
+      "min_stamp_inr": 200,
+      "registration_mandatory_above_months": 11,
+      "e_stamp_portal": "https://kaveri.karnataka.gov.in/",
+      "note": "11-month agreement: typically INR 200 e-stamp (no registration). >=12 months: 1% of average annual rent + compulsory registration."
+    },
+    "Maharashtra": {
+      "short_term_max_months": 60,
+      "total_rent_plus_deposit_rate_pct": 0.25,
+      "over_60_months_rate_pct": 0.5,
+      "min_stamp_inr": 500,
+      "registration_mandatory_above_months": 11,
+      "e_stamp_portal": "https://efilingigr.maharashtra.gov.in/",
+      "note": "Leave & License: 0.25% of (total rent + non-refundable/interest-adjusted deposit), min INR 500, with online e-registration."
+    },
+    "Delhi": {
+      "short_term_max_months": 11,
+      "short_term_flat_inr": 100,
+      "long_term_rate_pct_annual_rent": 2.0,
+      "min_stamp_inr": 100,
+      "registration_mandatory_above_months": 11,
+      "e_stamp_portal": "https://www.shcilestamp.com/",
+      "note": "11-month agreement: INR 100 e-stamp. >11 months: 2% of average annual rent x years + compulsory registration."
+    },
+    "Uttar Pradesh": {
+      "short_term_max_months": 11,
+      "short_term_flat_inr": 100,
+      "long_term_rate_pct_annual_rent": 2.0,
+      "min_stamp_inr": 100,
+      "registration_mandatory_above_months": 11,
+      "e_stamp_portal": "https://www.shcilestamp.com/",
+      "note": "11-month agreement: INR 100 e-stamp; >=12 months requires registration under Registration Act."
+    },
+    "Telangana": {
+      "short_term_max_months": 11,
+      "short_term_flat_inr": 200,
+      "long_term_rate_pct_annual_rent": 0.4,
+      "min_stamp_inr": 200,
+      "registration_mandatory_above_months": 11,
+      "e_stamp_portal": "https://registration.telangana.gov.in/",
+      "note": "11-month agreement: INR 200 stamp paper; >=12 months requires registration."
+    },
+    "Tamil Nadu": {
+      "short_term_max_months": 11,
+      "short_term_flat_inr": 100,
+      "long_term_rate_pct_annual_rent": 1.0,
+      "min_stamp_inr": 100,
+      "registration_mandatory_above_months": 11,
+      "e_stamp_portal": "https://www.tenancy.tn.gov.in/",
+      "note": "TNRRRLT requires online tenancy registration regardless of duration; >=12 months adds 1% stamp duty."
+    }
+  }
+}

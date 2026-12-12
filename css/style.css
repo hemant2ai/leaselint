@@ -71,7 +71,7 @@ h1 { margin: 0 0 4px; font-size: 20px; }
 h2 { margin: 18px 0 10px; font-size: 16px; color: var(--accent); }
 .muted { margin: 0; color: var(--muted); font-size: 13px; }
 
-textarea, input[type="text"], input[type="date"] {
+textarea, input[type="text"], input[type="date"], input[type="number"], select {
   width: 100%;
   background: var(--surface);
   color: var(--text);
@@ -80,6 +80,12 @@ textarea, input[type="text"], input[type="date"] {
   padding: 10px 12px;
   font-family: inherit;
   font-size: 14px;
+}
+.controls-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 12px;
+  margin-bottom: 12px;
 }
 textarea { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 13px; }
 

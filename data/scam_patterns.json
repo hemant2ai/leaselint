@@ -1,0 +1,45 @@
+{
+  "last_updated": "2026-12-12",
+  "stages": [
+    {
+      "id": "SC001",
+      "stage": "pre-visit",
+      "severity": "ERROR",
+      "title": "Advance Gate-Pass / Visit Fee Requested",
+      "pattern": "(?i)(gate[- ]?pass|visiting (charge|fee)|site visit (confirmation )?fee|token (amount|money)|refundable (visit|booking)|id card.{0,30}pay).{0,60}(before|prior|visit|viewing|see(ing)?)",
+      "why": "Fraudsters demand INR 1,000-4,000 as a 'refundable gate-pass' or 'visit fee' before showing the flat, then block your number.",
+      "citation": "Official NoBroker safety guidance: NoBroker never charges an upfront gate-pass or visiting fee.",
+      "action": "Refuse all pre-visit payments; report the listing and inspect the property in person first."
+    },
+    {
+      "id": "SC002",
+      "stage": "pre-visit",
+      "severity": "ERROR",
+      "title": "Owner Abroad / Armed Forces Impersonation",
+      "pattern": "(?i)(army|cisf|crpf|bsf|air ?force|posted abroad|working in (dubai|uk|usa|singapore)).{0,80}(urgent|courier|keys|qr code|transfer)",
+      "why": "Impersonation script used on Telegram/OLX/listing portals to justify why the 'owner' cannot meet in person.",
+      "citation": "Cybercrime India rental fraud advisories (MHA 1930).",
+      "action": "Verify ownership via latest electricity bill/property tax receipt and meet the owner or verified POA holder in person."
+    },
+    {
+      "id": "SC003",
+      "stage": "token",
+      "severity": "WARN",
+      "title": "Token Advance Before Written Agreement",
+      "pattern": "(?i)(token advance|hold (the )?flat|block (the )?flat|pay.{0,30}(upi|neft|advance).{0,40}(hold|book|reserve))",
+      "why": "Paying 1-2 months' rent via UPI/NEFT to 'hold' a flat before signing an agreement leaves you with no refund leverage.",
+      "citation": "Standard tenant advisory — token advance is a market custom, not a legal requirement.",
+      "action": "Do not transfer large sums via UPI before verifying title/KYC and executing a written agreement."
+    },
+    {
+      "id": "SC004",
+      "stage": "agreement",
+      "severity": "WARN",
+      "title": "Zero-Brokerage Listing with Hidden Service Fee",
+      "pattern": "(?i)(no brokerage|zero brokerage).{0,100}(15 days|half month|service charge|platform fee|one time fee)",
+      "why": "Advertises 'no brokerage' while charging a 15-day or 1-month service/admin fee.",
+      "citation": "Common portal/broker fee-disguise pattern.",
+      "action": "Confirm all one-time fees in writing before paying any booking amount."
+    }
+  ]
+}

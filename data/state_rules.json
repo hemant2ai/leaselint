@@ -1,0 +1,79 @@
+{
+  "last_updated": "2026-12-12",
+  "model_tenancy_act_2021": {
+    "residential_deposit_cap_months": 2,
+    "commercial_deposit_cap_months": 6,
+    "authority_tiers": ["Rent Authority", "Rent Court", "Rent Tribunal"],
+    "reply_days": 15,
+    "source_url": "https://mohua.gov.in/upload/uploadfiles/files/Model-Tenancy-Act-English-02_06_2021.pdf"
+  },
+  "states": {
+    "Karnataka": {
+      "mta_adopted": "partial_principles",
+      "deposit_cap_residential_months": null,
+      "deposit_cap_note": "No statutory residential cap enforced across Bengaluru market; 5-10 months common.",
+      "old_rent_act_ceiling_inr": 3500,
+      "rent_increase_cap_pct": null,
+      "rent_authority_tier": "Rent Controller / Civil Court (Karnataka Rent Act, 1999 up to INR 3,500/mo; Transfer of Property Act above)",
+      "rera_fee_inr": 1000,
+      "rera_portal": "https://rera.karnataka.gov.in/",
+      "source_url": "https://dpal.karnataka.gov.in/"
+    },
+    "Maharashtra": {
+      "mta_adopted": "no_mrc_act",
+      "deposit_cap_residential_months": null,
+      "deposit_cap_note": "Maharashtra Rent Control Act leaves security deposit to mutual agreement (3-6 months typical in Mumbai/Pune).",
+      "old_rent_act_ceiling_inr": null,
+      "rent_increase_cap_pct": 4,
+      "rent_increase_note": "4% every 2 years for older Rent Control Act premises; Leave & License governed by agreement.",
+      "rent_authority_tier": "Competent Authority (Leave & License eviction/disputes)",
+      "rera_fee_inr": 5000,
+      "rera_portal": "https://maharera.maharashtra.gov.in/",
+      "source_url": "https://housing.maharashtra.gov.in/"
+    },
+    "Delhi": {
+      "mta_adopted": "not_adopted",
+      "deposit_cap_residential_months": null,
+      "deposit_cap_note": "Delhi Rent Control Act (1958) applies only up to INR 3,500/mo; market norms are 1-2 months.",
+      "old_rent_act_ceiling_inr": 3500,
+      "rent_increase_cap_pct": null,
+      "rent_authority_tier": "Rent Controller (<= INR 3,500/mo) / Civil Court (> INR 3,500/mo)",
+      "rera_fee_inr": 1000,
+      "rera_portal": "https://www.rera.delhi.gov.in/",
+      "source_url": "https://www.indiacode.nic.in/"
+    },
+    "Uttar Pradesh": {
+      "mta_adopted": "full",
+      "deposit_cap_residential_months": 2,
+      "deposit_cap_note": "UP Regulation of Urban Premises Tenancy Act (2021) caps residential deposit at 2 months' rent.",
+      "old_rent_act_ceiling_inr": null,
+      "rent_increase_cap_pct": null,
+      "rent_authority_tier": "Rent Authority -> Rent Tribunal (15-30 day reply)",
+      "rera_fee_inr": 1000,
+      "rera_portal": "https://www.up-rera.in/",
+      "source_url": "https://awas.up.gov.in/"
+    },
+    "Telangana": {
+      "mta_adopted": "draft_or_partial",
+      "deposit_cap_residential_months": null,
+      "deposit_cap_note": "Market norms 2-6 months; governed primarily by Transfer of Property Act and Telangana Buildings Act.",
+      "old_rent_act_ceiling_inr": 3500,
+      "rent_increase_cap_pct": null,
+      "rent_authority_tier": "Rent Controller / Civil Court",
+      "rera_fee_inr": 1000,
+      "rera_portal": "https://rera.telangana.gov.in/",
+      "source_url": "https://rera.telangana.gov.in/"
+    },
+    "Tamil Nadu": {
+      "mta_adopted": "full_tnrrrlt",
+      "deposit_cap_residential_months": 3,
+      "deposit_cap_note": "TNRRRLT Act caps residential security deposit at 3 months' rent, though Chennai market often asks 6-10 months.",
+      "old_rent_act_ceiling_inr": null,
+      "rent_increase_cap_pct": null,
+      "rent_authority_tier": "Rent Authority -> Rent Court -> Rent Tribunal (mandatory tenancy registration)",
+      "rera_fee_inr": 1000,
+      "rera_portal": "https://rera.tn.gov.in/",
+      "source_url": "https://www.tenancy.tn.gov.in/"
+    }
+  }
+}

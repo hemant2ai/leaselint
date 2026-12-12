@@ -1,0 +1,43 @@
+{
+  "last_updated": "2026-12-12",
+  "paths": [
+    {
+      "trigger": "deposit_withheld",
+      "title": "Security Deposit Not Refunded or Wrongfully Deducted",
+      "authority": "Rent Authority (MTA states) or District Consumer Disputes Redressal Commission (e-Jagriti)",
+      "fee": "Nominal court/filing fee (often INR 100-500 for consumer claims up to INR 5L)",
+      "timeline": "15-30 days notice -> Rent Authority / Consumer Commission (courts have awarded 9% interest + costs)",
+      "steps": [
+        "Send formal written demand (email + Speed Post) attaching Move-In Condition PDF and key-handover receipt.",
+        "If MTA applies in your state (UP, TN), file before the Rent Authority -> Rent Court -> Rent Tribunal.",
+        "Otherwise file online via e-Jagriti (Consumer Commission) or small-causes civil notice."
+      ],
+      "source_url": "https://e-jagriti.gov.in/"
+    },
+    {
+      "trigger": "essential_services_cutoff",
+      "title": "Landlord Threatens or Cuts Off Water / Electricity",
+      "authority": "Rent Controller / Local Police (under State Rent Control Act & MTA)",
+      "fee": "Nominal application fee",
+      "timeline": "Urgent interim restoration order (typically 24-72 hours)",
+      "steps": [
+        "Cutting off essential services (water, electricity, lift) to force eviction is prohibited.",
+        "Document the outage with timestamped video and society security log.",
+        "File an urgent restoration application before the Rent Controller and notify local police."
+      ],
+      "source_url": "https://mohua.gov.in/"
+    },
+    {
+      "trigger": "rental_scam_upi",
+      "title": "Paid Gate-Pass or Fake Token Advance via UPI",
+      "authority": "National Cyber Crime Reporting Portal / Helpline 1930",
+      "fee": "Free",
+      "timeline": "Report within 1-2 hours for bank/NPCI lien freeze",
+      "steps": [
+        "Call 1930 immediately with UPI Transaction ID / UTR to request a freeze on the recipient account.",
+        "File a formal complaint at cybercrime.gov.in with chat screenshots and listing URL."
+      ],
+      "source_url": "https://cybercrime.gov.in/"
+    }
+  ]
+}

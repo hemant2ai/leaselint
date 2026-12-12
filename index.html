@@ -35,6 +35,11 @@
         </div>
         <button id="btn-sample-listing" class="btn-secondary">Load Sample Scam Post</button>
       </div>
+      <div class="controls-row">
+        <label>City / State
+          <select id="listing-city-select"></select>
+        </label>
+      </div>
       <textarea id="listing-input" rows="7" placeholder="Paste rental post here (e.g., 2BHK Indiranagar, Rent: 35k, Deposit: 2.5L...)"></textarea>
       <div class="actions">
         <button id="btn-run-listing" class="btn-primary">Analyze Listing</button>
@@ -52,12 +57,21 @@
         </div>
         <button id="btn-sample-lease" class="btn-secondary">Load Sample Predatory Lease</button>
       </div>
+      <div class="controls-row">
+        <label>City / State
+          <select id="lease-city-select"></select>
+        </label>
+        <label>Duration (Months)
+          <input id="lease-months" type="number" min="1" max="120" value="11" />
+        </label>
+      </div>
       <textarea id="lease-input" rows="9" placeholder="Paste your draft 11-month rental agreement text here..."></textarea>
       <div class="actions">
         <button id="btn-run-lease" class="btn-primary">Lint Agreement</button>
       </div>
       <div id="lease-summary" class="metrics-grid"></div>
       <div id="lease-results" class="results-list"></div>
+      <div id="lease-escalations" class="results-list" style="margin-top:16px;"></div>
     </section>
 
     <!-- TAB 3: MOVE-IN EVIDENCE PDF -->
@@ -94,6 +108,8 @@
         </div>
       </div>
       <div id="cities-grid" class="cities-grid"></div>
+      <h2>Escalation &amp; Dispute Resolution Paths</h2>
+      <div id="escalation-grid" class="cities-grid"></div>
     </section>
   </main>
 

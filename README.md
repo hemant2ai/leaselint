@@ -3,7 +3,12 @@
 **`leaselint` lints Indian rental agreements, NoBroker/Telegram listings, and move-in conditions 100% locally—zero logins, zero scraping, and zero document uploads.**
 
 > **Positioning:** Unlike US-focused lease reviewers or enterprise lease-abstraction SaaS, `leaselint` is built specifically for **Indian tenants** (11-month agreements, HRA PAN rules, painting deductions, and local deposit/water-tanker norms).
-> **Rules & City Benchmarks Last Reviewed:** `2026-12-12` (see [`data/lint_rules.json`](data/lint_rules.json) and [`data/city_rules.json`](data/city_rules.json)).
+> **Rules & City Benchmarks Last Reviewed:** `2026-12-12` — powered by a structured, citable `data/` layer:
+> - [`data/state_rules.json`](data/state_rules.json) (Model Tenancy Act 2021 adoption, deposit caps, Rent Authority tiers)
+> - [`data/stamp_duty.json`](data/stamp_duty.json) (per-state stamp duty + registration rules + Section 194-IB 2% TDS > INR 50k/mo)
+> - [`data/city_benchmarks.json`](data/city_benchmarks.json) (deposit norms, rental yields, YoY trends)
+> - [`data/scam_patterns.json`](data/scam_patterns.json) (pre-visit / token / agreement scam stages with citations)
+> - [`data/escalation_paths.json`](data/escalation_paths.json) (trigger -> authority -> fee -> portal)
 
 ---
 

@@ -74,6 +74,30 @@
       "pattern": "(?i)(broker|agent|platform|admin).{0,40}(maintenance|renewal|society) (fee|charge)",
       "why": "Charges an extra broker or platform maintenance/renewal fee on top of monthly society maintenance.",
       "counter_clause": "No recurring broker, platform, or admin maintenance fee shall apply; society maintenance is paid directly as per actual society bills."
+    },
+    {
+      "id": "LL011",
+      "severity": "WARN",
+      "title": "Notarized-Only Agreement (Secondary Evidence)",
+      "pattern": "(?i)(notariz(e|ed|ation)|notary public).{0,60}(only|sufficient|instead of registr)",
+      "why": "A notarized-only agreement is admissible only as secondary evidence; leases >= 12 months require registration to be primary evidence.",
+      "counter_clause": "For tenancies of 12 months or longer, the agreement shall be duly registered with the Sub-Registrar; e-stamp + registration costs to be shared as agreed."
+    },
+    {
+      "id": "LL012",
+      "severity": "ERROR",
+      "title": "Eviction Notice Shorter Than 1 Month",
+      "pattern": "(?i)(vacate|evict|terminate).{0,50}(within|on)\\s*(7|10|15)\\s*days",
+      "why": "Transfer of Property Act and state Rent Control Acts generally require at least 1 month's notice for residential termination.",
+      "counter_clause": "Termination without cause shall require at least 1 full calendar month's written notice from either party."
+    },
+    {
+      "id": "LL013",
+      "severity": "ERROR",
+      "title": "Essential Services Disconnection Clause",
+      "pattern": "(?i)(disconnect|cut off|stop|withhold).{0,40}(water|electricity|power|essential service)",
+      "why": "Cutting off water or electricity to coerce a tenant is unlawful under state Rent Control Acts and MTA 2021.",
+      "counter_clause": "Remove any right to disconnect water, electricity, or essential services; disputes shall be resolved strictly through due legal process."
     }
   ],
   "scam_rules": [

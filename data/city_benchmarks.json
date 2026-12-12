@@ -1,0 +1,95 @@
+{
+  "last_updated": "2026-12-12",
+  "cities": [
+    {
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "deposit_norm_months": "5-10",
+      "deposit_norm_mid": 6,
+      "rental_yield_pct": 4.6,
+      "rent_trend_yoy": "+8.6% QoQ (strongest metro growth)",
+      "local_risks": [
+        "Seasonal borewell/tanker water surcharges in Bellandur, Whitefield, Marathahalli, Varthur",
+        "1-month painting deduction clause is widespread — negotiate itemized-bill wording",
+        "Check BWSSB vs. private tanker split in monthly maintenance"
+      ],
+      "rera_portal": "https://rera.karnataka.gov.in/",
+      "source_url": "https://www.globalpropertyguide.com/asia/india/rental-yields"
+    },
+    {
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "deposit_norm_months": "3-6",
+      "deposit_norm_mid": 4,
+      "rental_yield_pct": 4.3,
+      "rent_trend_yoy": "0% YoY (soft)",
+      "local_risks": [
+        "Monsoon seepage/dampness on external walls — inspect ceiling corners and wardrobes",
+        "Society NOC / bachelor restrictions often enforced post-move-in if not written into Leave & License",
+        "Verify whether society non-occupancy charges are paid by owner or tenant"
+      ],
+      "rera_portal": "https://maharera.maharashtra.gov.in/",
+      "source_url": "https://www.anarock.com/"
+    },
+    {
+      "city": "Delhi",
+      "state": "Delhi",
+      "deposit_norm_months": "1-2",
+      "deposit_norm_mid": 2,
+      "rental_yield_pct": 3.2,
+      "rent_trend_yoy": "Moderate",
+      "local_risks": [
+        "High DG (diesel generator) power-backup unit rates in NCR high-rises (often INR 18-28/unit)",
+        "Check dual-meter prepaid electricity deductions before paying maintenance",
+        "Mandatory local police verification"
+      ],
+      "rera_portal": "https://www.rera.delhi.gov.in/",
+      "source_url": "https://www.anarock.com/"
+    },
+    {
+      "city": "Pune",
+      "state": "Maharashtra",
+      "deposit_norm_months": "3-6",
+      "deposit_norm_mid": 3,
+      "rental_yield_pct": null,
+      "rent_trend_yoy": "Moderate",
+      "local_risks": [
+        "Tanker-dependent societies in Wakad, Hinjewadi, Kharadi, Wagholi during summer months",
+        "Check if 1-month brokerage applies even on renewal in broker-managed flats",
+        "Verify covered parking slot allocation in writing"
+      ],
+      "rera_portal": "https://maharera.maharashtra.gov.in/",
+      "source_url": "https://housing.maharashtra.gov.in/"
+    },
+    {
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "deposit_norm_months": "5-10",
+      "deposit_norm_mid": 5,
+      "rental_yield_pct": 4.52,
+      "rent_trend_yoy": "+15% YoY (high)",
+      "local_risks": [
+        "Check HMWSSB vs. tanker charges in Kondapur, Gachibowli, Miyapur, Tellapur",
+        "Confirm whether geysers, chimney, and wardrobes are owner-maintained",
+        "Insist on exact electricity meter reading photo in move-in annexure"
+      ],
+      "rera_portal": "https://rera.telangana.gov.in/",
+      "source_url": "https://www.globalpropertyguide.com/asia/india/rental-yields"
+    },
+    {
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "deposit_norm_months": "3-6",
+      "deposit_norm_mid": 5,
+      "rental_yield_pct": null,
+      "rent_trend_yoy": "Moderate (TNRRRLT caps deposit at 3 months)",
+      "local_risks": [
+        "TNRRRLT legally caps security deposit at 3 months' rent, though market asks 6-10 months",
+        "Check flood-line history in low-lying southern wards (Velachery, Pallikaranai, OMR)",
+        "Verify Metro Water vs. borewell salinity (TDS) for appliances"
+      ],
+      "rera_portal": "https://rera.tn.gov.in/",
+      "source_url": "https://www.tenancy.tn.gov.in/"
+    }
+  ]
+}
