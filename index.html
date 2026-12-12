@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>leaselint — Indian Rental Lease Linter, Scam Check &amp; Move-In PDF</title>
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="" />
-  <link rel="stylesheet" href="css/style.css?v=4" />
+  <link rel="stylesheet" href="css/style.css?v=5" />
 </head>
 <body>
   <header class="topbar">
@@ -16,7 +16,7 @@
     <div class="badge-row">
       <span class="pill">100% Client-Side</span>
       <span class="pill">Zero Uploads</span>
-      <span class="pill pill-muted" id="top-reviewed">v4 • 2026-12-12</span>
+      <span class="pill pill-muted" id="top-reviewed">v5 • 2026-12-12</span>
     </div>
   </header>
 
@@ -56,6 +56,17 @@
         </div>
         <button id="btn-sample-listing" class="btn-secondary">Load Sample Scam Post</button>
       </div>
+      <div class="calc-card">
+        <div class="calc-title">Pre-Payment Landlord &amp; Scam Due Diligence (Before Paying Any Token)</div>
+        <div class="controls-row">
+          <label>Landlord / Owner Full Name <input id="dd-landlord" type="text" placeholder="e.g., Rajesh Kumar Sharma" /></label>
+          <label>Society / Property Address <input id="dd-address" type="text" placeholder="e.g., Greenview Residency, Bellandur" /></label>
+        </div>
+        <div id="dd-links" class="actions" style="flex-wrap:wrap; margin-bottom:10px;"></div>
+        <div id="scam-checklist" class="checklist-grid" style="margin-bottom:10px;"></div>
+        <div id="scam-score-banner" class="muted"></div>
+      </div>
+
       <textarea id="listing-input" rows="6" placeholder="Paste rental post here (e.g., 2BHK Indiranagar, Rent: 35k, Deposit: 2.5L...)"></textarea>
       <div class="actions">
         <button id="btn-run-listing" class="btn-primary">Verify Listing</button>
@@ -86,10 +97,17 @@
         <div id="calc-output" class="metrics-grid" style="margin-bottom:0;"></div>
       </div>
 
-      <textarea id="lease-input" rows="8" placeholder="Paste your draft 11-month rental agreement text here..."></textarea>
-      <div class="actions">
-        <button id="btn-run-lease" class="btn-primary">Lint Agreement</button>
+      <div class="controls-row" style="margin-bottom:10px;">
+        <label>Upload Lease PDF or .txt (100% in-browser via PDF.js)
+          <input id="lease-file" type="file" accept=".pdf,.txt" />
+        </label>
       </div>
+      <textarea id="lease-input" rows="8" placeholder="Paste your draft 11-month rental agreement text here, or upload a PDF above..."></textarea>
+      <div class="actions" style="flex-wrap:wrap;">
+        <button id="btn-run-lease" class="btn-primary">Lint Agreement</button>
+        <button id="btn-gen-email" class="btn-secondary">Generate Negotiation Email</button>
+      </div>
+      <div id="lease-email-box" class="calc-card" style="display:none;"></div>
       <div id="lease-summary" class="metrics-grid"></div>
       <div id="lease-results" class="results-list"></div>
       <div id="lease-escalations" class="results-list" style="margin-top:16px;"></div>
@@ -109,15 +127,19 @@
         <label>Tenant Name <input id="mi-tenant" type="text" placeholder="Your full name" /></label>
         <label>Move-In Date <input id="mi-date" type="date" /></label>
         <label>Electricity Meter Reading (kWh) <input id="mi-meter" type="text" placeholder="e.g., 14820.5 kWh" /></label>
+        <label>Deposit Paid (INR) <input id="mi-deposit" type="number" min="0" placeholder="e.g., 150000" /></label>
+        <label>Notice Period (Days) <input id="mi-notice" type="number" min="0" value="30" /></label>
       </div>
       <h2>15-Point Inspection Checklist</h2>
       <div id="checklist-grid" class="checklist-grid"></div>
       <label class="notes-label">Additional Pre-Existing Defects / Notes
         <textarea id="mi-notes" rows="3" placeholder="e.g., Hairline crack in master bedroom ceiling; kitchen chimney motor noisy."></textarea>
       </label>
-      <div class="actions">
+      <div class="actions" style="flex-wrap:wrap;">
+        <button id="btn-save-vault" class="btn-secondary">Save SHA-256 Timestamped Entry to Vault</button>
         <button id="btn-export-pdf" class="btn-primary">Download Move-In Evidence PDF</button>
       </div>
+      <div id="vault-log" class="results-list"></div>
     </section>
 
     <!-- STAGE 4: LAWS, PG & ESCALATIONS -->
@@ -158,6 +180,7 @@
   </footer>
 
   <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
-  <script src="js/app.js?v=4"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js" crossorigin=""></script>
+  <script src="js/app.js?v=5"></script>
 </body>
 </html>

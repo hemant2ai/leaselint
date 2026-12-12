@@ -83,6 +83,148 @@ function calculateStampDuty(state, rentInr, depositInr, months) {
   return { duty, regRequired, portal: sd.e_stamp_portal, note: sd.note };
 }
 
+const SCAM_CHECKLIST_ITEMS = [
+  "Asked to pay gate-pass / visit fee before seeing flat",
+  "Owner claims urgent army / abroad transfer",
+  "Rent is >25% below comparable flats in locality",
+  "Pressured with 'another tenant is paying now'",
+  "Only pre-recorded video call offered, no live visit"
+];
+
+let LAST_LEASE_FINDINGS = [];
+
+function renderDueDiligence() {
+  if (!DATA) return;
+  const ctx = getContext();
+  const landlord = (document.getElementById("dd-landlord").value || "").trim();
+  const addr = (document.getElementById("dd-address").value || "").trim();
+  const st = DATA.stateRules.states[ctx.state];
+  const sd = DATA.stampDuty.states[ctx.state];
+  const ecourtsUrl = "https://services.ecourts.gov.in/ecourtindia_v6/";
+  const reraUrl = st ? st.rera_portal : "https://rera.karnataka.gov.in/";
+  const estampUrl = sd ? sd.e_stamp_portal : "https://www.shcilestamp.com/";
+
+  document.getElementById("dd-links").innerHTML = `
+    <a class="btn-secondary" style="text-decoration:none;" href="${ecourtsUrl}" target="_blank" rel="noopener">Verify Landlord on eCourts India &rarr;</a>
+    <a class="btn-secondary" style="text-decoration:none;" href="${escapeHtml(reraUrl)}" target="_blank" rel="noopener">Check ${escapeHtml(ctx.state)} RERA &rarr;</a>
+    <a class="btn-secondary" style="text-decoration:none;" href="${escapeHtml(estampUrl)}" target="_blank" rel="noopener">Verify e-Stamp Serial &rarr;</a>
+    ${landlord || addr ? `<span class="muted" style="align-self:center;">Search party: <strong>${escapeHtml(landlord || addr)}</strong></span>` : ""}
+  `;
+}
+
+function renderScamChecklist() {
+  const el = document.getElementById("scam-checklist");
+  el.innerHTML = SCAM_CHECKLIST_ITEMS.map((item, i) => `
+    <label class="check-item" style="flex-direction:row; cursor:pointer;">
+      <span>${escapeHtml(item)}</span>
+      <input type="checkbox" class="scam-cb" data-scam-idx="${i}" style="width:auto;" />
+    </label>
+  `).join("");
+  el.querySelectorAll(".scam-cb").forEach((cb) => cb.addEventListener("change", updateScamScore));
+  updateScamScore();
+}
+
+function updateScamScore() {
+  const checked = Array.from(document.querySelectorAll(".scam-cb")).filter((c) => c.checked).length;
+  const el = document.getElementById("scam-score-banner");
+  if (checked === 0) {
+    el.innerHTML = '<span style="color:var(--ok)">Scam Risk Score: LOW (0/5 signals checked). Always verify ownership via electricity bill / eCourts before paying.</span>';
+  } else if (checked === 1) {
+    el.innerHTML = `<span style="color:var(--warn)">Scam Risk Score: MEDIUM (${checked}/5 signals). Do not transfer UPI token before in-person inspection.</span>`;
+  } else {
+    el.innerHTML = `<span style="color:var(--err)">Scam Risk Score: CRITICAL (${checked}/5 signals). High likelihood of rental fraud—refuse advance payment.</span>`;
+  }
+}
+
+async function handleLeaseFileUpload(evt) {
+  const file = evt.target.files && evt.target.files[0];
+  if (!file) return;
+  if (file.name.toLowerCase().endsWith(".txt")) {
+    document.getElementById("lease-input").value = await file.text();
+    runLeaseLint();
+    return;
+  }
+  if (typeof window.pdfjsLib === "undefined") {
+    alert("PDF.js could not load (offline). Please paste the agreement text or upload a .txt file.");
+    return;
+  }
+  window.pdfjsLib.GlobalWorkerOptions.workerSrc =
+    "https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.worker.min.js";
+  const buf = await file.arrayBuffer();
+  const pdf = await window.pdfjsLib.getDocument({ data: buf }).promise;
+  let fullText = "";
+  for (let p = 1; p <= pdf.numPages; p++) {
+    const page = await pdf.getPage(p);
+    const tc = await page.getTextContent();
+    fullText += tc.items.map((it) => it.str).join(" ") + "\n";
+  }
+  document.getElementById("lease-input").value = fullText.trim();
+  runLeaseLint();
+}
+
+function generateNegotiationEmail() {
+  const ctx = getContext();
+  const box = document.getElementById("lease-email-box");
+  if (!LAST_LEASE_FINDINGS.length) {
+    box.style.display = "block";
+    box.innerHTML = '<div class="muted">Run "Lint Agreement" first to generate a clause-by-clause negotiation email.</div>';
+    return;
+  }
+  const bullets = LAST_LEASE_FINDINGS.map((f, i) => `${i + 1}. [${f.id}] ${f.title}\n   Proposed wording: ${f.counter}`).join("\n\n");
+  const email = `Subject: Proposed Revisions to Draft Rental Agreement (${ctx.city}, ${ctx.state})\n\nDear Landlord / Broker,\n\nThank you for sharing the draft rental agreement. Before we proceed to e-stamp and signing, could we align on the following ${LAST_LEASE_FINDINGS.length} standard clarifications?\n\n${bullets}\n\nHappy to finalize immediately once these updates are included.\n\nRegards,\n[Your Name]`;
+  box.style.display = "block";
+  box.innerHTML = `
+    <div class="calc-title">Copy-Ready Negotiation Email</div>
+    <textarea rows="8" readonly>${escapeHtml(email)}</textarea>
+    <button id="btn-copy-email" class="btn-copy">Copy Email to Clipboard</button>
+  `;
+  document.getElementById("btn-copy-email").addEventListener("click", () => {
+    navigator.clipboard?.writeText(email);
+    document.getElementById("btn-copy-email").textContent = "Copied!";
+  });
+}
+
+async function sha256Hex(str) {
+  if (!window.crypto || !window.crypto.subtle) return "unavailable";
+  const buf = await window.crypto.subtle.digest("SHA-256", new TextEncoder().encode(str));
+  return Array.from(new Uint8Array(buf)).map((b) => b.toString(16).padStart(2, "0")).join("").slice(0, 16);
+}
+
+async function saveVaultEntry() {
+  const addr = document.getElementById("mi-address").value || "N/A";
+  const tenant = document.getElementById("mi-tenant").value || "N/A";
+  const date = document.getElementById("mi-date").value || new Date().toISOString().slice(0, 10);
+  const meter = document.getElementById("mi-meter").value || "N/A";
+  const deposit = document.getElementById("mi-deposit").value || "0";
+  const notice = document.getElementById("mi-notice").value || "30";
+  const notes = document.getElementById("mi-notes").value || "None";
+  const issues = Array.from(document.querySelectorAll(".check-item select")).filter((s) => s.value === "ISSUE").length;
+
+  const ts = new Date().toISOString();
+  const raw = JSON.stringify({ ts, addr, tenant, date, meter, deposit, notice, issues, notes });
+  const hash = await sha256Hex(raw);
+  const entries = JSON.parse(localStorage.getItem("leaselint_vault") || "[]");
+  entries.unshift({ ts, addr, deposit, notice, issues, notes, hash });
+  localStorage.setItem("leaselint_vault", JSON.stringify(entries.slice(0, 15)));
+  renderVault();
+}
+
+function renderVault() {
+  const el = document.getElementById("vault-log");
+  if (!el) return;
+  const entries = JSON.parse(localStorage.getItem("leaselint_vault") || "[]");
+  if (!entries.length) {
+    el.innerHTML = '<div class="muted">No saved vault entries yet. Click "Save SHA-256 Timestamped Entry to Vault" to record local proof.</div>';
+    return;
+  }
+  el.innerHTML = entries.map((e) => `
+    <div class="finding OK">
+      <div><span class="sev">VAULT</span><strong>${escapeHtml(e.addr)}</strong> • ${escapeHtml(e.ts)}</div>
+      <div class="counter-box">Deposit: INR ${escapeHtml(e.deposit)} • Notice: ${escapeHtml(e.notice)}d • Issues: ${e.issues} • SHA-256: <code>${escapeHtml(e.hash)}</code></div>
+    </div>
+  `).join("");
+}
+
 function renderContextSnapshot() {
   if (!DATA) return;
   const ctx = getContext();
@@ -305,6 +447,7 @@ function runLeaseLint() {
 
   const errors = findings.filter((f) => f.severity === "ERROR").length;
   const warns = findings.filter((f) => f.severity === "WARN").length;
+  LAST_LEASE_FINDINGS = findings;
   sumEl.innerHTML = `
     <div class="metric-card"><div class="metric-label">Critical Clauses</div><div class="metric-value" style="color:var(--err)">${errors}</div></div>
     <div class="metric-card"><div class="metric-label">Warnings</div><div class="metric-value" style="color:var(--warn)">${warns}</div></div>
@@ -574,44 +717,54 @@ async function init() {
   const optsHtml = CITY_STATE_OPTIONS.map((o, i) => `<option value="${i}">${escapeHtml(o.label)}</option>`).join("");
   document.getElementById("global-city-select").innerHTML = optsHtml;
   renderChecklist();
+  renderScamChecklist();
+  renderVault();
 
   const [lintRules, stateRules, stampDuty, cityBenchmarks, pgRents, scamPatterns, escalationPaths, localityPins] = await Promise.all([
-    fetch("data/lint_rules.json?v=4").then((r) => r.json()),
-    fetch("data/state_rules.json?v=4").then((r) => r.json()),
-    fetch("data/stamp_duty.json?v=4").then((r) => r.json()),
-    fetch("data/city_benchmarks.json?v=4").then((r) => r.json()),
-    fetch("data/pg_rents.json?v=4").then((r) => r.json()),
-    fetch("data/scam_patterns.json?v=4").then((r) => r.json()),
-    fetch("data/escalation_paths.json?v=4").then((r) => r.json()),
-    fetch("data/locality_pins.json?v=4").then((r) => r.json())
+    fetch("data/lint_rules.json?v=5").then((r) => r.json()),
+    fetch("data/state_rules.json?v=5").then((r) => r.json()),
+    fetch("data/stamp_duty.json?v=5").then((r) => r.json()),
+    fetch("data/city_benchmarks.json?v=5").then((r) => r.json()),
+    fetch("data/pg_rents.json?v=5").then((r) => r.json()),
+    fetch("data/scam_patterns.json?v=5").then((r) => r.json()),
+    fetch("data/escalation_paths.json?v=5").then((r) => r.json()),
+    fetch("data/locality_pins.json?v=5").then((r) => r.json())
   ]);
   DATA = { lintRules, stateRules, stampDuty, cityBenchmarks, pgRents, scamPatterns, escalationPaths, localityPins };
 
   if (lintRules.last_reviewed) {
     document.getElementById("rules-reviewed").textContent = "Rules reviewed: " + lintRules.last_reviewed;
-    document.getElementById("top-reviewed").textContent = "v4 • " + lintRules.last_reviewed;
+    document.getElementById("top-reviewed").textContent = "v5 • " + lintRules.last_reviewed;
   }
   if (cityBenchmarks.last_updated) {
     document.getElementById("city-reviewed").textContent = "Benchmarks & statutes last updated: " + cityBenchmarks.last_updated;
   }
 
   renderContextSnapshot();
+  renderDueDiligence();
   renderStampCalculator();
   renderCities();
   renderLocalityMap();
 
   const onContextChange = () => {
     renderContextSnapshot();
+    renderDueDiligence();
     renderStampCalculator();
     runListingCheck();
     if (document.getElementById("lease-input").value.trim()) runLeaseLint();
   };
   document.getElementById("global-city-select").addEventListener("change", onContextChange);
   document.getElementById("global-type-select").addEventListener("change", onContextChange);
+  ["dd-landlord", "dd-address"].forEach((id) =>
+    document.getElementById(id).addEventListener("input", renderDueDiligence)
+  );
   ["calc-rent", "calc-deposit", "calc-months"].forEach((id) =>
     document.getElementById(id).addEventListener("input", renderStampCalculator)
   );
 
+  document.getElementById("lease-file").addEventListener("change", handleLeaseFileUpload);
+  document.getElementById("btn-gen-email").addEventListener("click", generateNegotiationEmail);
+  document.getElementById("btn-save-vault").addEventListener("click", saveVaultEntry);
   document.getElementById("btn-run-listing").addEventListener("click", runListingCheck);
   document.getElementById("btn-run-lease").addEventListener("click", runLeaseLint);
   document.getElementById("btn-export-pdf").addEventListener("click", exportMoveInPdf);
