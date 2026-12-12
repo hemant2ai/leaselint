@@ -9,13 +9,15 @@ ROOT = Path(__file__).resolve().parent.parent
 sys.path.insert(0, str(ROOT / "scripts"))
 
 import leaselint  # noqa: E402
+from scrapers.base import AdapterResult, BaseAdapter, Listing, run_adapters  # noqa: E402
 
 
 class TestLeaseLint(unittest.TestCase):
     def test_structured_data_files_valid(self) -> None:
         data = leaselint.load_data()
-        for key in ("state_rules", "stamp_duty", "city_benchmarks", "scam_patterns", "escalation_paths"):
+        for key in ("state_rules", "stamp_duty", "city_benchmarks", "pg_rents", "scam_patterns", "escalation_paths"):
             self.assertIn("last_updated", data[key])
+        self.assertGreaterEqual(len(data["pg_rents"]["cities"]), 6)
         self.assertIn("last_reviewed", data["lint_rules"])
         self.assertGreaterEqual(len(data["state_rules"]["states"]), 6)
         self.assertGreaterEqual(len(data["city_benchmarks"]["cities"]), 6)
@@ -92,6 +94,47 @@ class TestLeaseLint(unittest.TestCase):
             self.assertEqual(proc.returncode, 1)
             out = json.loads(proc.stdout)
             self.assertGreaterEqual(out["errors"], 1)
+
+    def test_pluggable_adapters_fallback_and_union(self) -> None:
+        class FailingAdapter(BaseAdapter):
+            def __init__(self, name: str, status: str) -> None:
+                self.name = name
+                self._status = status
+
+            def fetch(self, city: str, locality: str, budget: int | None = None, *, timeout_s: float = 5.0) -> AdapterResult:
+                if self._status == "raise":
+                    raise TimeoutError("timed out")
+                return AdapterResult(self.name, self._status, [], "blocked")  # type: ignore[arg-type]
+
+        class OkAdapter(BaseAdapter):
+            def __init__(self, name: str, rents: list[int]) -> None:
+                self.name = name
+                self._rents = rents
+
+            def fetch(self, city: str, locality: str, budget: int | None = None, *, timeout_s: float = 5.0) -> AdapterResult:
+                items = [
+                    Listing(self.name, r, None, "2BHK", "semi", locality, "https://example.com", "2026-12-12T00:00:00Z")
+                    for r in self._rents
+                ]
+                return AdapterResult(self.name, "ok", items)
+
+        fallback = run_adapters(
+            [FailingAdapter("mb", "captcha"), FailingAdapter("99a", "empty"), FailingAdapter("nb", "raise")],
+            "Bengaluru",
+            "Indiranagar",
+        )
+        self.assertFalse(fallback["available"])
+        self.assertIsNone(fallback["median_rent_inr"])
+        self.assertIn("static benchmarks", fallback["warning"])
+
+        union = run_adapters(
+            [FailingAdapter("mb", "captcha"), OkAdapter("nb", [28000, 32000]), OkAdapter("hs", [36000])],
+            "Bengaluru",
+            "Indiranagar",
+        )
+        self.assertTrue(union["available"])
+        self.assertEqual(union["median_rent_inr"], 32000)
+        self.assertEqual(len(union["listings"]), 3)
 
 
 if __name__ == "__main__":

@@ -11,6 +11,14 @@ from typing import Any
 
 ROOT = Path(__file__).resolve().parent.parent
 DATA_DIR = ROOT / "data"
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+
+from scrapers.acres99 import Acres99Adapter  # noqa: E402
+from scrapers.base import run_adapters  # noqa: E402
+from scrapers.housing import HousingAdapter  # noqa: E402
+from scrapers.magicbricks import MagicbricksAdapter  # noqa: E402
+from scrapers.nobroker import NoBrokerAdapter  # noqa: E402
 
 
 def load_data() -> dict[str, Any]:
@@ -19,6 +27,7 @@ def load_data() -> dict[str, Any]:
         "state_rules": json.loads((DATA_DIR / "state_rules.json").read_text(encoding="utf-8")),
         "stamp_duty": json.loads((DATA_DIR / "stamp_duty.json").read_text(encoding="utf-8")),
         "city_benchmarks": json.loads((DATA_DIR / "city_benchmarks.json").read_text(encoding="utf-8")),
+        "pg_rents": json.loads((DATA_DIR / "pg_rents.json").read_text(encoding="utf-8")),
         "scam_patterns": json.loads((DATA_DIR / "scam_patterns.json").read_text(encoding="utf-8")),
         "escalation_paths": json.loads((DATA_DIR / "escalation_paths.json").read_text(encoding="utf-8")),
     }
@@ -254,6 +263,10 @@ def lint_listing(
     return {"state": state, "city": city, "metrics": metrics, "errors": errors, "findings": findings}
 
 
+def default_adapters() -> list[Any]:
+    return [MagicbricksAdapter(), Acres99Adapter(), NoBrokerAdapter(), HousingAdapter()]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description="Lint Indian rental agreements and listings.")
     group = parser.add_mutually_exclusive_group(required=True)
@@ -261,13 +274,38 @@ def main() -> None:
     group.add_argument("--listing", type=Path, help="Path to listing / Telegram post text file")
     parser.add_argument("--state", default="Karnataka", help="State name (e.g., Karnataka, Maharashtra, Uttar Pradesh)")
     parser.add_argument("--city", default="Bengaluru", help="City name (e.g., Bengaluru, Mumbai, Delhi)")
+    parser.add_argument("--locality", default="", help="Locality for opt-in --live-listings enrichment")
+    parser.add_argument("--budget", type=int, default=None, help="Optional monthly rent budget (INR)")
     parser.add_argument("--months", type=int, default=11, help="Lease duration in months for stamp duty")
+    parser.add_argument(
+        "--live-listings",
+        action="store_true",
+        help="Opt-in best-effort live portal check (falls back to static benchmarks on failure)",
+    )
     args = parser.parse_args()
 
+    data = load_data()
     if args.lease:
-        res = lint_lease(args.lease.read_text(encoding="utf-8"), state=args.state, city=args.city, months=args.months)
+        res = lint_lease(
+            args.lease.read_text(encoding="utf-8"),
+            state=args.state,
+            city=args.city,
+            months=args.months,
+            data=data,
+        )
     else:
-        res = lint_listing(args.listing.read_text(encoding="utf-8"), state=args.state, city=args.city)
+        res = lint_listing(
+            args.listing.read_text(encoding="utf-8"),
+            state=args.state,
+            city=args.city,
+            data=data,
+        )
+        res["pg_benchmark"] = data["pg_rents"]["cities"].get(args.city)
+        if args.live_listings:
+            live = run_adapters(default_adapters(), args.city, args.locality or args.city, args.budget)
+            res["live_listings"] = live
+            if live.get("warning"):
+                print(live["warning"], file=sys.stderr)
 
     print(json.dumps(res, indent=2))
     if res["errors"] > 0:

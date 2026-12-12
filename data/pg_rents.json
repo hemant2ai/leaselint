@@ -1,0 +1,48 @@
+{
+  "last_updated": "2026-12-12",
+  "source_url": "https://www.numbeo.com/cost-of-living/",
+  "cities": {
+    "Bengaluru": {
+      "single_sharing_inr": [14000, 22000],
+      "double_sharing_inr": [8500, 14000],
+      "triple_sharing_inr": [6500, 10000],
+      "typical_deposit_inr": [10000, 25000],
+      "note": "Higher in Bellandur, Indiranagar, Koramangala, Whitefield; verify food & electricity inclusion."
+    },
+    "Mumbai": {
+      "single_sharing_inr": [18000, 30000],
+      "double_sharing_inr": [11000, 18000],
+      "triple_sharing_inr": [8000, 13000],
+      "typical_deposit_inr": [15000, 40000],
+      "note": "Check Western/Central line proximity and society curfew/visitor rules."
+    },
+    "Delhi": {
+      "single_sharing_inr": [12000, 20000],
+      "double_sharing_inr": [7500, 13000],
+      "triple_sharing_inr": [5500, 9000],
+      "typical_deposit_inr": [8000, 20000],
+      "note": "North/South Campus and Gurugram cyber-hub PGs often charge AC electricity separately per unit."
+    },
+    "Pune": {
+      "single_sharing_inr": [11000, 17000],
+      "double_sharing_inr": [7000, 11500],
+      "triple_sharing_inr": [5500, 8500],
+      "typical_deposit_inr": [8000, 18000],
+      "note": "Hinjewadi, Wakad, and Viman Nagar PGs commonly require 1 month notice."
+    },
+    "Hyderabad": {
+      "single_sharing_inr": [11000, 18000],
+      "double_sharing_inr": [7000, 11000],
+      "triple_sharing_inr": [5500, 8500],
+      "typical_deposit_inr": [8000, 18000],
+      "note": "Madhapur, Gachibowli, and Kondapur host dense hostel/PG clusters."
+    },
+    "Chennai": {
+      "single_sharing_inr": [10000, 16000],
+      "double_sharing_inr": [6500, 10500],
+      "triple_sharing_inr": [5000, 8000],
+      "typical_deposit_inr": [8000, 18000],
+      "note": "OMR and Guindy corridors; confirm AC & laundry surcharges upfront."
+    }
+  }
+}

@@ -34,9 +34,16 @@ Open **http://localhost:8080**.
 python scripts/leaselint.py --lease examples/sample_bengaluru_lease.txt
 
 # Check a pasted listing or Telegram message
-python scripts/leaselint.py --listing path/to/listing.txt
+python scripts/leaselint.py --listing path/to/listing.txt --city Bengaluru
+
+# Opt-in best-effort live portal check (falls back silently to static benchmarks on block/timeout)
+python scripts/leaselint.py --listing path/to/listing.txt --city Bengaluru --locality Indiranagar --live-listings
 ```
 See [examples/README.md](examples/README.md) for the exact rule-by-rule breakdown of what fires and why.
+
+### Three-Tier Listing Data Architecture
+1. **Tier 1 (Default, Offline):** Cited static benchmarks in [`data/city_benchmarks.json`](data/city_benchmarks.json) and [`data/pg_rents.json`](data/pg_rents.json). Never breaks.
+2. **Tier 2 (Opt-In, Best-Effort):** Pluggable adapters in [`scrapers/`](scrapers/base.py) (`magicbricks`, `99acres`, `nobroker`, `housing`) returning explicit `status` codes (`ok`, `empty`, `parse_error`, `captcha`, `timeout`, `disabled`). Empty or blocked responses are never treated as market signals.
 
 ### Run Tests
 ```bash
