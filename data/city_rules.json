@@ -1,0 +1,86 @@
+{
+  "model_tenancy_act_2021": {
+    "residential_deposit_cap_months": 2,
+    "note": "Model Tenancy Act (2021) recommends max 2 months' rent as residential security deposit, though state adoption and metro market norms vary."
+  },
+  "cities": [
+    {
+      "city": "Bengaluru",
+      "state": "Karnataka",
+      "typical_deposit_months": "6-10",
+      "red_flag_deposit_months": 10,
+      "stamp_duty_note": "Karnataka e-Stamp on 11-month agreement (typically INR 100-500 depending on rent/deposit slab).",
+      "local_risks": [
+        "Seasonal borewell/tanker water surcharges in East/Outer wards (Bellandur, Whitefield, Marathahalli, Varthur)",
+        "1-month painting deduction clause is widespread — negotiate itemized-bill wording",
+        "Check BWSSB vs. private tanker split in monthly maintenance"
+      ],
+      "rera_portal": "https://rera.karnataka.gov.in/"
+    },
+    {
+      "city": "Mumbai",
+      "state": "Maharashtra",
+      "typical_deposit_months": "3-6",
+      "red_flag_deposit_months": 6,
+      "stamp_duty_note": "Maharashtra Leave & License requires online e-registration + biometric verification.",
+      "local_risks": [
+        "Monsoon seepage/dampness on external walls — inspect ceiling corners and wardrobes",
+        "Society NOC / bachelor restrictions often enforced post-move-in if not written into Leave & License",
+        "Verify whether society non-occupancy charges are paid by owner or tenant"
+      ],
+      "rera_portal": "https://maharera.maharashtra.gov.in/"
+    },
+    {
+      "city": "Delhi NCR (Gurugram / Noida)",
+      "state": "Delhi / Haryana / UP",
+      "typical_deposit_months": "1-2",
+      "red_flag_deposit_months": 3,
+      "stamp_duty_note": "11-month agreement on e-Stamp; police verification mandatory in Delhi, Gurugram, and Noida.",
+      "local_risks": [
+        "High DG (diesel generator) power-backup unit rates in Gurugram/Noida high-rises (often INR 18-28/unit)",
+        "Check dual-meter prepaid electricity deductions before paying maintenance",
+        "Verify builder occupation certificate (OC) in newer Noida/Gurugram sectors"
+      ],
+      "rera_portal": "https://www.up-rera.in/"
+    },
+    {
+      "city": "Pune",
+      "state": "Maharashtra",
+      "typical_deposit_months": "2-3",
+      "red_flag_deposit_months": 4,
+      "stamp_duty_note": "Maharashtra Leave & License e-registration standard across PMC/PCMC.",
+      "local_risks": [
+        "Tanker-dependent societies in Wakad, Hinjewadi, Kharadi, Wagholi during summer months",
+        "Check if 1-month brokerage applies even on renewal in broker-managed flats",
+        "Verify covered parking slot allocation in writing"
+      ],
+      "rera_portal": "https://maharera.maharashtra.gov.in/"
+    },
+    {
+      "city": "Hyderabad",
+      "state": "Telangana",
+      "typical_deposit_months": "2-3",
+      "red_flag_deposit_months": 4,
+      "stamp_duty_note": "Telangana stamp paper / registration norms; verify landlord PAN for HRA.",
+      "local_risks": [
+        "Check HMWSSB vs. tanker charges in Kondapur, Gachibowli, Miyapur, Tellapur",
+        "Confirm whether geysers, chimney, and wardrobes are owner-maintained",
+        "Insist on exact electricity meter reading photo in move-in annexure"
+      ],
+      "rera_portal": "https://rera.telangana.gov.in/"
+    },
+    {
+      "city": "Chennai",
+      "state": "Tamil Nadu",
+      "typical_deposit_months": "6-10",
+      "red_flag_deposit_months": 10,
+      "stamp_duty_note": "Tamil Nadu Regulation of Rights and Responsibilities of Landlords and Tenants Act (TNRRRLT) requires tenancy registration.",
+      "local_risks": [
+        "TNRRRLT caps security deposit at 3 months' rent legally, though market asks 6-10 months",
+        "Check flood-line history in low-lying southern wards (Velachery, Pallikaranai, OMR)",
+        "Verify Metro Water vs. borewell salinity (TDS) for appliances"
+      ],
+      "rera_portal": "https://rera.tn.gov.in/"
+    }
+  ]
+}

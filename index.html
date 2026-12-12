@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>leaselint — Indian Rental Lease Linter, Scam Check &amp; Move-In PDF</title>
+  <link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="logo">leaselint</span>
+      <span class="tagline">Local-first rental lease linter, scam detector &amp; deposit shield</span>
+    </div>
+    <div class="badge-row">
+      <span class="pill">100% Client-Side</span>
+      <span class="pill">Zero Uploads</span>
+    </div>
+  </header>
+
+  <nav class="tabs" role="tablist" aria-label="leaselint tools">
+    <button class="tab active" data-tab="listing" role="tab" aria-selected="true">1. Listing &amp; Scam Check</button>
+    <button class="tab" data-tab="lease" role="tab" aria-selected="false">2. Lease Clause Linter</button>
+    <button class="tab" data-tab="movein" role="tab" aria-selected="false">3. Move-In Evidence PDF</button>
+    <button class="tab" data-tab="cities" role="tab" aria-selected="false">4. City &amp; Tenancy Rules</button>
+  </nav>
+
+  <main class="container">
+    <!-- TAB 1: LISTING & SCAM CHECK -->
+    <section id="tab-listing" class="panel active">
+      <div class="panel-head">
+        <div>
+          <h1>Paste Any NoBroker, MagicBricks, or Telegram Listing</h1>
+          <p class="muted">Extracts Rent, Deposit-to-Rent Multiple, and flags advance gate-pass / transfer scams locally.</p>
+        </div>
+        <button id="btn-sample-listing" class="btn-secondary">Load Sample Scam Post</button>
+      </div>
+      <textarea id="listing-input" rows="7" placeholder="Paste rental post here (e.g., 2BHK Indiranagar, Rent: 35k, Deposit: 2.5L...)"></textarea>
+      <div class="actions">
+        <button id="btn-run-listing" class="btn-primary">Analyze Listing</button>
+      </div>
+      <div id="listing-metrics" class="metrics-grid"></div>
+      <div id="listing-results" class="results-list"></div>
+    </section>
+
+    <!-- TAB 2: LEASE CLAUSE LINTER -->
+    <section id="tab-lease" class="panel">
+      <div class="panel-head">
+        <div>
+          <h1>Rental Agreement Clause Linter</h1>
+          <p class="muted">Detects predatory painting deductions, asymmetric lock-ins, >10% hikes, and missing HRA PAN.</p>
+        </div>
+        <button id="btn-sample-lease" class="btn-secondary">Load Sample Predatory Lease</button>
+      </div>
+      <textarea id="lease-input" rows="9" placeholder="Paste your draft 11-month rental agreement text here..."></textarea>
+      <div class="actions">
+        <button id="btn-run-lease" class="btn-primary">Lint Agreement</button>
+      </div>
+      <div id="lease-summary" class="metrics-grid"></div>
+      <div id="lease-results" class="results-list"></div>
+    </section>
+
+    <!-- TAB 3: MOVE-IN EVIDENCE PDF -->
+    <section id="tab-movein" class="panel">
+      <div class="panel-head">
+        <div>
+          <h1>Move-In Condition Evidence Pack (PDF)</h1>
+          <p class="muted">Document pre-existing seepage, meter readings, and fixture condition locally to protect your security deposit.</p>
+        </div>
+      </div>
+      <div class="form-grid">
+        <label>Flat / Society Address <input id="mi-address" type="text" placeholder="e.g., B-402, Greenview Residency, Bellandur" /></label>
+        <label>Tenant Name <input id="mi-tenant" type="text" placeholder="Your full name" /></label>
+        <label>Move-In Date <input id="mi-date" type="date" /></label>
+        <label>Electricity Meter Reading (kWh) <input id="mi-meter" type="text" placeholder="e.g., 14820.5 kWh" /></label>
+      </div>
+      <h2>15-Point Inspection Checklist</h2>
+      <div id="checklist-grid" class="checklist-grid"></div>
+      <label class="notes-label">Additional Pre-Existing Defects / Notes
+        <textarea id="mi-notes" rows="3" placeholder="e.g., Hairline crack in master bedroom ceiling; kitchen chimney motor noisy."></textarea>
+      </label>
+      <div class="actions">
+        <button id="btn-export-pdf" class="btn-primary">Download Move-In Evidence PDF</button>
+      </div>
+    </section>
+
+    <!-- TAB 4: CITY & TENANCY RULES -->
+    <section id="tab-cities" class="panel">
+      <div class="panel-head">
+        <div>
+          <h1>Indian City Deposit Norms, Water Risks &amp; RERA Portals</h1>
+          <p class="muted" id="mta-note">Model Tenancy Act (2021): recommends 2 months' residential security deposit cap.</p>
+        </div>
+      </div>
+      <div id="cities-grid" class="cities-grid"></div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <span>Open Source (MIT) • <a href="https://github.com/hemant2ai/leaselint" target="_blank" rel="noopener">hemant2ai/leaselint</a> • Informational tool, not legal advice.</span>
+  </footer>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

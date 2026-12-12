@@ -1,0 +1,22 @@
+name: Report New Lease Clause or Scam Pattern
+description: Suggest a predatory lease clause, rental scam phrase, or city rule update.
+title: "[Rule]: "
+labels: ["enhancement"]
+body:
+  - type: dropdown
+    id: category
+    attributes:
+      label: Category
+      options:
+        - Predatory Lease Clause
+        - Rental Listing Scam Pattern
+        - City / State Tenancy Rule
+    validations:
+      required: true
+  - type: textarea
+    id: details
+    attributes:
+      label: Anonymized Clause / Pattern (No phone numbers or PII)
+      description: Paste the generalized wording (strip names, phone numbers, and addresses).
+    validations:
+      required: true

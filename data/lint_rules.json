@@ -1,0 +1,93 @@
+{
+  "version": 1,
+  "lease_rules": [
+    {
+      "id": "LL001",
+      "severity": "ERROR",
+      "title": "Automatic Painting / Deep-Cleaning Deduction",
+      "pattern": "(?i)(painting|whitewash|deep[- ]?clean(ing)?|distemper).{0,60}(deduct(ed)?|forfeit|retain|adjust|from (the )?(security )?deposit)",
+      "why": "Allows the landlord to deduct 1 month's rent or an arbitrary sum for painting/cleaning regardless of actual flat condition or normal wear and tear.",
+      "counter_clause": "Normal wear and tear is excluded. Painting or cleaning deductions apply only if walls/fixtures have documented damage beyond normal wear, supported by itemized bills."
+    },
+    {
+      "id": "LL002",
+      "severity": "ERROR",
+      "title": "Asymmetric Lock-In Period",
+      "pattern": "(?i)lock[- ]?in.{0,100}(tenant.{0,60}(forfeit|pay|liable|remaining)|landlord.{0,40}(terminate|vacate).{0,30}(notice|any time))",
+      "why": "Penalizes the tenant for leaving during lock-in while allowing the landlord to ask the tenant to vacate with simple notice.",
+      "counter_clause": "Lock-in obligations shall be strictly mutual: neither party may terminate during the lock-in period except for material breach, or both face identical notice/compensation terms."
+    },
+    {
+      "id": "LL003",
+      "severity": "ERROR",
+      "title": "Forfeit Entire Security Deposit on Early Exit",
+      "pattern": "(?i)(forfeit|seize|confiscate).{0,50}(entire|full|100%|security)\\s*(security )?deposit",
+      "why": "Blanket forfeiture of the full security deposit is disproportionate if the tenant serves notice or finds a replacement.",
+      "counter_clause": "In case of early termination with agreed notice, only unpaid rent, verified utility dues, and documented physical damages may be adjusted from the security deposit."
+    },
+    {
+      "id": "LL004",
+      "severity": "WARN",
+      "title": "Missing Security Deposit Refund SLA",
+      "pattern": "(?i)security deposit.{0,80}(refund|return).{0,60}(after|within)\\s*(45|60|90)\\s*days",
+      "why": "Delays deposit return by 45-90 days after key handover, increasing dispute risk.",
+      "counter_clause": "The security deposit shall be refunded via NEFT/UPI on the day of key handover (or within 7 working days maximum), less verified utility bills."
+    },
+    {
+      "id": "LL005",
+      "severity": "WARN",
+      "title": "High Annual Rent Escalation (>10%)",
+      "pattern": "(?i)(increas(e|ed)|escalat(e|ion)|hik(e|ed)|enhanc(e|ement)).{0,50}(1[1-9]|[2-9][0-9])\\s*%",
+      "why": "Standard Indian residential lease escalation is 5-10% annually; >10% compounds sharply.",
+      "counter_clause": "Upon renewal after 11 months, rent escalation shall be mutually agreed and capped at 5%-8%."
+    },
+    {
+      "id": "LL006",
+      "severity": "WARN",
+      "title": "Unrestricted Landlord Entry (No Prior Notice)",
+      "pattern": "(?i)(landlord|owner|lessor).{0,50}(inspect|enter|visit).{0,50}(any time|without (prior )?notice|at will)",
+      "why": "Violates tenant quiet enjoyment by permitting unannounced entry.",
+      "counter_clause": "The Lessor may inspect the premises during reasonable daytime hours with at least 24 hours' prior written/WhatsApp notice to the Lessee."
+    },
+    {
+      "id": "LL007",
+      "severity": "WARN",
+      "title": "Blanket Repair Liability on Tenant",
+      "pattern": "(?i)all repairs.{0,50}(borne by|responsibility of|paid by).{0,30}tenant",
+      "why": "Shifts structural, plumbing, seepage, and electrical-line repairs onto the tenant.",
+      "counter_clause": "Minor day-to-day consumables (bulbs, tap washers) shall be borne by the Tenant; structural, seepage, plumbing, and major electrical repairs shall be borne by the Landlord."
+    },
+    {
+      "id": "LL008",
+      "severity": "INFO",
+      "title": "Check Landlord PAN for HRA Exemption",
+      "pattern": "(?i)(pan\\s*(card|number|no\\.?)|permanent account number)",
+      "invert": true,
+      "why": "No PAN mention detected. Under Indian Income Tax rules, if annual rent exceeds INR 1,00,000 (INR 8,333/month), you need the landlord's PAN to claim HRA.",
+      "counter_clause": "Include the Lessor's valid PAN in the agreement header for HRA compliance (mandatory when annual rent > INR 1,00,000)."
+    }
+  ],
+  "scam_rules": [
+    {
+      "id": "SC001",
+      "severity": "ERROR",
+      "title": "Advance Gate-Pass / Visit Token Requested",
+      "pattern": "(?i)(gate[- ]?pass|visiting (charge|fee)|token (amount|money)|refundable (visit|booking)|id card.{0,30}pay).{0,60}(before|prior|visit|viewing|see(ing)?)",
+      "why": "Classic Indian rental scam: fraudsters ask for INR 1,000-5,000 as a 'society gate-pass' or 'visit token' before showing the flat, then block your number."
+    },
+    {
+      "id": "SC002",
+      "severity": "ERROR",
+      "title": "Owner Abroad / Army / CISF Transfer Story",
+      "pattern": "(?i)(army|cisf|crpf|bsf|air ?force|posted abroad|working in (dubai|uk|usa|singapore)).{0,80}(urgent|courier|keys|qr code|transfer)",
+      "why": "Frequent impersonation script used in Telegram/OLX/NoBroker fake listings to justify why the 'owner' cannot meet in person."
+    },
+    {
+      "id": "SC003",
+      "severity": "WARN",
+      "title": "Zero-Brokerage Listing with Hidden Service Fee",
+      "pattern": "(?i)(no brokerage|zero brokerage).{0,100}(15 days|half month|service charge|platform fee|one time fee)",
+      "why": "Advertises 'no brokerage' while charging a 15-day or 1-month service/admin fee."
+    }
+  ]
+}
